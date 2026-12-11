@@ -23,7 +23,7 @@ Menilai dan, pada putaran sunting yang diperintahkan orkestrator, memperbaiki ba
 3. **Efektif**: hemat (tanpa kata mubazir, pengulangan), cermat, logis, paralel dalam rincian; kalimat > 30 kata dipecah.
 4. **Kepaduan**: satu gagasan pokok per paragraf; kalimat pertama terhubung ke paragraf sebelumnya; kata hubung tepat tingkatnya (*tetapi* intrakalimat, *Namun,* antarkalimat).
 5. **Koma konjungsi**: nilai **setiap** kemunculan satu per satu (EYD V B.2–B.5, B.13); koma sah yang tetap ditandai gerbang → usulkan entri `konjungsi-abaikan` (ditulis lewat `flock`); jangan hapus massal.
-6. **Istilah**: sesuai keputusan; miring dan dijelaskan pada kemunculan pertama di bab; tanpa verba hibrida; jembatan istilah ada.
+6. **Istilah**: cocok dengan makna di kalimatnya (uji ganti: baca tanpa mengingat kata Inggrisnya; `istilah-statistika.md`, "Istilah mengikuti konteks kalimat"); sesuai keputusan; miring dan dijelaskan pada kemunculan pertama di bab; tanpa verba hibrida; jembatan istilah ada.
 7. **Pola tulisan mesin** (humanizer-id): basa-basi, penguat kosong, triplet berulang, penutup otomatis, pertanyaan retoris beruntun; tanpa mengarang fakta.
 8. **Redundansi**: prosa yang menyalin isi tabel kalimat demi kalimat.
 
@@ -31,9 +31,9 @@ Menilai dan, pada putaran sunting yang diperintahkan orkestrator, memperbaiki ba
 
 Lapis kedua audit istilah; lapis pertama adalah G-ISTILAH (`references/harness-dan-gerbang.md`, bagian 4). Dijalankan sekali sebelum telaah T2 setiap bab dan sekali per buku sebelum buku kunci ditulis (`references/loop-kerja.md`, loop A langkah 4a).
 
-1. Daftar istilah Indonesia di bab atau buku yang **belum populer** bagi pembaca sasaran: padanan baru, kata arkais, atau kata yang jarang muncul di referensi buku.
+1. Daftar istilah Indonesia di bab atau buku yang **belum populer** bagi pembaca sasaran: padanan baru, kata arkais, atau kata yang jarang muncul di referensi buku. Daftar juga **terjemahan harfiah** yang lazim sebagai kata tetapi janggal di kalimatnya (mis. "resep" untuk *recipe*), beserta setiap kalimatnya, dikelompokkan menurut makna.
 2. Untuk setiap istilah: periksa KBBI dan glosarium BPS, lalu hitung pemakaian bentuk Indonesia dan bentuk Inggrisnya di referensi (`harness/sumber/`, wiki referensi).
-3. Beri satu rekomendasi: (a) ganti ke istilah Inggris bercetak miring; (b) tetap Indonesia dengan padanan Inggris pada kemunculan pertama; atau (c) biarkan. Sertakan bukti hitungan.
+3. Beri satu rekomendasi: (a) ganti ke istilah Inggris bercetak miring; (b) tetap Indonesia dengan padanan Inggris pada kemunculan pertama; atau (c) biarkan. Kata yang bermakna ganda mendapat satu rekomendasi **per makna**, bukan satu untuk semua kemunculan. Sertakan bukti hitungan.
 4. Rekomendasi diajukan ke penulis lewat "Usulan untuk diputuskan penulis". Keputusan penulis dicatat di `keputusan-istilah.md`; bila keputusannya menolak bentuk Indonesia ("bukan X"), polanya masuk `istilah_terlarang` pada komit yang sama.
 
 Contoh seri: "derau" lolos sampai 2026-11-20 padahal sudah diputuskan *noise* sejak 2026-11-06, karena polanya belum ada di konfig.
@@ -43,7 +43,7 @@ Contoh seri: "derau" lolos sampai 2026-11-20 padahal sudah diputuskan *noise* se
 - [ ] G-EYD 0 ERROR; WARNING ditinjau.
 - [ ] Setiap kalimat utuh; paragraf 2–6 kalimat dan padu.
 - [ ] Koma konjungsi sesuai kajian; pengecualian beralasan.
-- [ ] Istilah dan jembatan istilah sesuai keputusan.
+- [ ] Istilah cocok dengan makna di kalimatnya; jembatan istilah dan keputusan istilah diikuti.
 - [ ] Tanpa "di mana" penghubung, tanpa basa-basi, tanpa nama teknik pengajaran.
 
 ## Kriteria lulus

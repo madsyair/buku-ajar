@@ -47,7 +47,7 @@ Laporan memakai label MAYOR/MINOR seperti `assets/templat-laporan-ulasan.md`. MA
 ## Daftar periksa
 
 - [ ] Definisi konsep inti sama isinya dengan buku lain, atau perbedaannya dijelaskan dengan jembatan istilah.
-- [ ] Satu konsep, satu bentuk istilah di seluruh seri.
+- [ ] Satu konsep (makna), satu bentuk istilah di seluruh seri; kata Inggris yang sama dengan makna berbeda tidak dipaksa seragam.
 - [ ] Simbol tidak berganti arti antarbuku.
 - [ ] Rujukan lintas buku menunjuk topik yang benar.
 - [ ] Topik milik buku lain dirujuk, tidak diturunkan ulang.

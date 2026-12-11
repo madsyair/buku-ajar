@@ -12,8 +12,26 @@ Berkas ini memuat keputusan istilah bawaan skill, disarikan dari keputusan penul
 6. Akhiran pada istilah asing: *likelihood*-nya, *shrinkage*-nya.
 7. Nama fungsi, argumen, keluarga distribusi paket ditulis sebagai kode dan tidak dimiringkan atau diterjemahkan (`pp_check()`, `family`, `zi`).
 8. Singkatan (GLM, LOO, ESS, DAG, MRP) ditulis tegak; kepanjangannya disebut sekali.
-9. Satu istilah dipakai konsisten di seluruh seri. Perubahan istilah adalah keputusan penulis yang dicatat bertanggal di `KEPUTUSAN-RANCANGAN.md` dan berlaku surut ke bab yang sudah selesai (dijalankan sebagai putaran penyuntingan).
+9. Satu istilah dipakai konsisten untuk **makna yang sama** di seluruh seri; kata Inggris yang sama dapat berbeda padanannya menurut kalimat (bagian "Istilah mengikuti konteks kalimat"). Perubahan istilah adalah keputusan penulis yang dicatat bertanggal di `KEPUTUSAN-RANCANGAN.md` dan berlaku surut ke bab yang sudah selesai (dijalankan sebagai putaran penyuntingan).
 10. Istilah yang sudah diganti dimasukkan ke `harness/konfig.json` kunci `istilah_terlarang` agar gerbang G-ISTILAH mencegahnya muncul lagi. Setiap keputusan yang menolak bentuk Indonesia ("bukan X") menambah polanya **pada komit yang sama** dengan keputusannya (`harness-dan-gerbang.md`, bagian 4). Istilah Indonesia yang belum populer diaudit reviewer bahasa dalam mode audit istilah (`agents/07-reviewer-bahasa.md`).
+
+## Istilah mengikuti konteks kalimat
+
+Padanan dipilih untuk **makna di kalimat itu**, bukan untuk kata Inggrisnya. Aturan lengkap, tabel kata bermakna ganda, dan uji gantinya ada di skill eyd (`references/istilah-dan-kbbi.md`, "Istilah mengikuti konteks kalimat"). Ringkasnya, untuk setiap kemunculan: (1) rumuskan maknanya tanpa kata Inggrisnya; (2) tentukan bidang kalimatnya; (3) pilih kata yang lazim berpasangan dengan kata di sekitarnya; (4) baca sebagai pembaca yang tidak tahu versi Inggrisnya. Bila masih janggal, ganti padanan, susun ulang kalimat, atau pakai istilah Inggris bercetak miring.
+
+Contoh dari seri statistika Bayesian (keputusan penulis 2026-12-11): *recipe* diterjemahkan "resep" di sekitar 80 tempat. Maknanya ternyata berbeda-beda:
+
+| Kalimat | Makna | Padanan |
+|---|---|---|
+| "data dibangkitkan dengan … dan *seed* yang sama" | cara data dihasilkan | mekanisme pembangkit |
+| "… dua langkah: bangkitkan $\theta$, lalu $y$" | urutan langkah simulasi | prosedur |
+| "Bab 2 membangun … pertama yang memenuhi syarat itu" | *sampler* | algoritme |
+| "*makefile*, berkas yang memuat … pembangunan program" | perintah membangun program | aturan |
+| "apakah rasanya mendekati …" (analogi dapur) | resep masakan | resep (tetap) |
+
+- **Konsistensi berlaku per makna.** Butir 9 di atas mengikat konsep yang sama, bukan kata Inggris yang sama. Di `keputusan-istilah.md`, kata yang bermakna ganda ditulis satu baris per makna.
+- **Mengganti istilah di naskah jadi**: daftar semua kemunculan beserta kalimatnya, kelompokkan menurut makna, tetapkan padanan per kelompok, ganti per kelompok, lalu cek kunci jawaban, glosarium, judul gambar, dan nama objek kode. Jangan cari-ganti global.
+- **Pola `istilah_terlarang`** untuk kata yang punya makna sah lain harus mengecualikan makna itu, dan diuji pada kalimat yang harus lolos serta kalimat yang harus tertangkap. Bila maknanya tidak dapat dibedakan dengan pola, jangan jadikan gerbang; serahkan ke audit istilah peran 07.
 
 ## Keputusan bawaan
 

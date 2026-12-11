@@ -22,7 +22,7 @@ Label internal skill: gaya **bertanya** ("Sokratik") dan gaya **menjelaskan-ulan
 2. Setiap subbab harus dapat **dijelaskan ulang** pembaca sasaran dalam beberapa kalimat sederhana; penulis menulis penjelasan tanpa notasi sebelum rumus; pembaca uji mengujinya.
 3. **Intuisi → rumus → interpretasi angka** dari kode buku sendiri, dengan satuan dan ketidakpastian. Rumus dan simbol mengikuti `references/rumus-dan-simbol.md`.
 4. Contoh dari **pengetahuan umum dan konteks Indonesia**; analogi dipetakan dan diberi batas.
-5. Istilah asing tanpa padanan lazim **dicetak miring dan dijelaskan** pada kemunculan pertama di setiap bab; satu istilah baru per kalimat; **jembatan istilah** antarbab/antarbuku.
+5. Istilah asing tanpa padanan lazim **dicetak miring dan dijelaskan** pada kemunculan pertama di setiap bab; satu istilah baru per kalimat; **jembatan istilah** antarbab/antarbuku. **Padanan mengikuti konteks kalimat**: dipilih menurut makna dan bidang kalimatnya, bukan satu terjemahan untuk satu kata Inggris, dan tidak diganti dengan cari-ganti global.
 6. Data **riil → sintetis paket → simulasi sendiri**; status data selalu disebut; batasan data di prakata.
 7. **Gaya buku ajar** (`references/gaya-buku-ajar.md`): menyapa pembaca dengan *kita* (keputusan penulis 2026-11-10), semi-formal (kosakata baku, kalimat pendek), istilah dijelaskan langsung dan masuk glosarium, sitasi seperlunya di versi akhir. Setiap bab punya **pengantar menarik** (studi kasus nyata atau cerita pendek), **subbab ringkas**, dan **rangkuman** di akhir.
 8. 5W1H dipakai sebagai **daftar periksa perencanaan** (versi statistika: apa, mengapa, kapan dipakai, bagaimana menghitung, bagaimana menafsirkan, kapan gagal), bukan subjudul.

@@ -47,7 +47,7 @@ Peran ini dipakai untuk buku **satu disiplin**. Untuk buku multidisiplin (brief,
 - [ ] Siklus subbab lengkap (`SKILL.md`): pertanyaan di kalimat pertama, penjelasan tanpa notasi, intuisi → rumus, angka dari kode dan tafsirannya, pertanyaan asumsi atau "kapan gagal" yang dijawab, siap diuji jelaskan-ulang (peran 10–12); tidak ada peringatan G-PERTANYAAN.
 - [ ] Tidak ada angka hasil yang diketik; tidak ada komentar menyerupai keluaran.
 - [ ] Narasi gambar cocok dengan yang tampak (dihitung, bukan ditebak).
-- [ ] Istilah sesuai keputusan; jembatan istilah bila istilah berganti.
+- [ ] Padanan dipilih menurut makna di kalimat, bukan menurut kata Inggrisnya; istilah sesuai keputusan; jembatan istilah bila istilah berganti.
 - [ ] Tidak ada nama teknik pengajaran.
 - [ ] Pengantar bab berupa kasus/cerita; subbab ringkas; Rangkuman di akhir (G-STRUKTUR).
 - [ ] Rumus dan simbol: tidak ada ERROR G-RUMUS; setiap simbol diterangkan pada kemunculan pertama; lanjutan sesudah rumus tidak diindentasi.
