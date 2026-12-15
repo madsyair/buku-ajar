@@ -1925,9 +1925,12 @@ def gerbang_gaya_ajar(qmd):
     prosa, _ = pilah_qmd(teks)
     isi, sitasi, dalam_bacaan, dalam_kotak, dalam_math = [], 0, False, 0, False
     for _, b in prosa:
-        m = re.match(r"^#{1,6}\s+(.*)$", b)
+        m = re.match(r"^(#{1,6})\s+(.*)$", b)
         if m:
-            dalam_bacaan = bool(re.match(r"(?i)(bacaan lanjut|catatan bab|daftar pustaka|latihan)", m.group(1)))
+            # Sub-judul (###) di dalam Latihan/Bacaan lanjut tidak mengakhiri bagian itu:
+            # hanya judul setingkat atau lebih tinggi yang mengubah penanda.
+            if len(m.group(1)) <= 2:
+                dalam_bacaan = bool(re.match(r"(?i)(bacaan lanjut|catatan bab|daftar pustaka|latihan)", m.group(2)))
             continue
         if b.strip().startswith("$$"):
             dalam_math = not (b.strip().count("$$") == 2) and not dalam_math
@@ -1940,7 +1943,7 @@ def gerbang_gaya_ajar(qmd):
             continue
         if dalam_bacaan or dalam_kotak or re.match(r"\s*#\|", b):
             continue
-        sitasi += len(re.findall(r"\[@[^\]]*\]", b)) + len(re.findall(r"(?<![\[\w`])@(?!fig-|tbl-|eq-|sec-|Fig-|Tbl-|Eq-|Sec-)\w[\w:-]*", b))
+        sitasi += len(re.findall(r"\[@[^\]]*\]", b)) + len(re.findall(r"(?i)(?<![\[\w`])@(?!(?:fig|tbl|eq|sec|lst|thm|lem|cor|prp|cnj|def|exm|exr|sol|rem|alg)-)\w[\w:-]*", b))
         isi.append(b)
     paragraf = re.split(r"\n\s*\n", "\n".join(isi))
     kata_total, kal_semua = 0, []
