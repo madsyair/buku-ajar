@@ -4,6 +4,10 @@ $-- sebelum \documentclass. Modul "block" dan "bib" tidak dipakai (bentrok
 $-- dengan fancyvrb dan daftar di TL2023); modul "float" bentrok dengan [H].
 $-- Di TeX Live 2024+ pertimbangkan tagging=on. Lihat skill buku-ajar,
 $-- references/aturan-gaya-dan-tampilan.md, bagian Tipografi.
+$-- TeX Live 2026 (LaTeX 2026-11-01): KOMA-Script menolak \DocumentMetadata
+$-- ("Fatal Class scrbook Error: \DocumentMetadata not supported!"), dan pdfmanagement
+$-- tanpa \DocumentMetadata tidak memuat backend. Untuk TL2026 + scrbook hapus dua
+$-- baris \DocumentMetadata di bawah dan set TAG=0 (G-TAG); PDF tidak bertag.
 \DocumentMetadata{testphase={phase-II,sec,toc,minipage,graphic,text},
   pdfversion=1.7, lang=id-ID}
 % Huruf cadangan dari keluarga yang sama: glif yang tidak ada di huruf mono

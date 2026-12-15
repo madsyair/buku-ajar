@@ -56,7 +56,7 @@ Yang **tidak** diambil dari buku-praktikum: `cek_gerbang.py` (gerbang artefak), 
 ## Memasang
 
 1. Salin folder ini ke direktori skill Claude, mis. `~/.claude/skills/buku-ajar/` (atau unggah sebagai skill di claude.ai). Jangan menimpa skill `buku-praktikum`; keduanya dapat berdampingan.
-2. Pastikan skill **eyd** terpasang (wajib untuk G-EYD) dan, dianjurkan, **humanizer-id** dan **dataviz**.
+2. Pastikan skill **eyd** (wajib untuk G-EYD) dan **humanizer-id** (wajib untuk tahap bahasa dan gaya: eyd → humanizer-id → eyd) terpasang; **dataviz** dianjurkan. `siapkan_proyek.py` memeriksa ketiganya.
 3. Siapkan proyek:
 
    ```bash

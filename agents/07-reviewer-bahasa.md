@@ -24,7 +24,7 @@ Menilai dan, pada putaran sunting yang diperintahkan orkestrator, memperbaiki ba
 4. **Kepaduan**: satu gagasan pokok per paragraf; kalimat pertama terhubung ke paragraf sebelumnya; kata hubung tepat tingkatnya (*tetapi* intrakalimat, *Namun,* antarkalimat).
 5. **Koma konjungsi**: nilai **setiap** kemunculan satu per satu (EYD V B.2–B.5, B.13); koma sah yang tetap ditandai gerbang → usulkan entri `konjungsi-abaikan` (ditulis lewat `flock`); jangan hapus massal.
 6. **Istilah**: cocok dengan makna di kalimatnya (uji ganti: baca tanpa mengingat kata Inggrisnya; `istilah-statistika.md`, "Istilah mengikuti konteks kalimat"); sesuai keputusan; miring dan dijelaskan pada kemunculan pertama di bab; tanpa verba hibrida; jembatan istilah ada.
-7. **Pola tulisan mesin** (humanizer-id): basa-basi, penguat kosong, triplet berulang, penutup otomatis, pertanyaan retoris beruntun; tanpa mengarang fakta.
+7. **Pola tulisan mesin** (skill **humanizer-id**, wajib; urutan eyd → humanizer-id → eyd): basa-basi, penguat kosong, triplet berulang, penutup otomatis, pertanyaan retoris beruntun; tanpa mengarang fakta dan tanpa mengubah angka, rumus, sitasi, atau label. Di mode audit, catat temuan per pola; di mode sunting, jalankan humanizer-id lalu `periksa.py` eyd lagi pada hasilnya.
 8. **Redundansi**: prosa yang menyalin isi tabel kalimat demi kalimat.
 
 ## Mode audit istilah (lapis manusiawi)
