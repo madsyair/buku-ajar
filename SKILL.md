@@ -91,7 +91,7 @@ Buku     : 01 brief ─▶ 03 sumber+registri ─▶ 02 rancangan rinci ─▶ 2
 Bab (A)  : 02 kerangka ─▶ 04 tulis ─▶ harness LULUS ─▶ 05–12 paralel (10 independen WAJIB) ─▶ 09 putuskan
            ─▶ 03 kajian literatur + 25 periksa seri (bila teori ditulis/diperluas) ─▶ usulan untuk penulis bila perlu
            ─▶ 04 perbaiki (agen lain, periksa temuan dulu) ─▶ harness LULUS ─▶ 07 audit istilah ─▶ 21 telaah bab (T2, termasuk kesiapan latihan untuk kunci) ─▶ 09
-           ─▶ perbaikan bila ada ─▶ 22 gaya buku ajar (tulis ulang) ─▶ 23 periksa + terapkan ─▶ harness --tahap akhir LULUS
+           ─▶ perbaikan bila ada ─▶ 22 gaya buku ajar (tulis ulang; eyd → humanizer-id → eyd) ─▶ 23 periksa + terapkan ─▶ harness --tahap akhir LULUS
            ─▶ usulan untuk penulis ─▶ 00 render berurutan + G-RENDER/G-LOG/G-TEPI/G-PENGGALAN ─▶ komit
 Bab multidisiplin: 02 kerangka+penugasan ─▶ 04a per disiplin (paralel) ─▶ harness bagian LULUS (semua) ─▶ 04b pemaduan
            ─▶ harness bab LULUS ─▶ ahli bidang + 05/07/20 + 10–12 paralel ─▶ 09 putuskan ─▶ perbaikan (ahli bergiliran | pemadu)
@@ -182,7 +182,7 @@ Rinci: `agents/00-orkestrator.md`.
 ## Skill pendukung
 
 - **eyd** (wajib untuk naskah Indonesia): `periksa.py` milik skill eyd dipanggil G-EYD; reviewer bahasa dan peran 22 memakai rujukan skill eyd (`kalimat-efektif.md`, `kata-hubung.md`, `inventaris-kesalahan.md`, `istilah-dan-kbbi.md`, `pemenggalan-kata.md`, `singkatan-akronim.md`). Bila tidak terpasang, G-EYD gagal terbaca: set `SKILL_EYD` atau laporkan bahwa pemeriksaan EYD otomatis tidak berjalan.
-- **humanizer-id**: reviewer bahasa memakainya untuk membuang pola tulisan mesin tanpa mengarang fakta (G-SLOP hanya menangkap frasa).
+- **humanizer-id** (wajib untuk naskah Indonesia): membuang pola tulisan mesin tanpa mengarang fakta (G-SLOP hanya menangkap frasa). Urutan tetap **eyd → humanizer-id → eyd**: reviewer bahasa (07) di mode sunting dan penyunting gaya (22) di tahap gaya menjalankannya; penerap revisi (23) memastikan angka, rumus, sitasi, label, dan makna tidak berubah. `siapkan_proyek.py` memeriksa keberadaannya (`SKILL_HUMANIZER` bila tidak ditemukan otomatis).
 - **buku-praktikum**: untuk modul praktikum kecil atau bila diperlukan `cek_turunan.py` milik skill buku-praktikum (pemeriksa penurunan SymPy) bagi reviewer rumus. Untuk seri buku dengan keputusan penulis yang terus bertambah, pakai skill ini.
 - **dataviz**: dibaca sebelum kode gambar pertama proyek (palet, kontras, bentuk grafik); konvensi gambar buku tetap di `references/ilustrasi.md`.
 - **docx / pdf**: memeriksa atau memperbaiki keluaran Word (gaya *Body Text*/*First Paragraph*, pemenggalan, bahasa id-ID) dan PDF (ekstraksi teks, halaman bab) setelah render.

@@ -101,6 +101,7 @@ def _cari_skill(env, relatif):
         return Path(os.environ[env])
     calon = [Path("/mnt/skills/plugins") / relatif]
     calon += sorted(Path("/root/.claude/skills").glob(f"**/{relatif}"))
+    calon += sorted(c for c in (Path.home() / ".claude" / "skills").glob(f"**/{relatif}") if ".trash" not in c.parts)
     for c in calon:
         if c.exists():
             return c
@@ -687,6 +688,24 @@ def prosa_dari_rajutan(md, bab):
 
 
 # ---------------------------------------------------------------- G-EYD
+def eyd_diabaikan(t, abaikan, bab, teks_baris):
+    """Temuan EYD diabaikan bila cocok dengan entri eyd-abaikan: teks temuan dan
+    kategori sama; bila entri memuat "bab", hanya di bab itu; bila memuat
+    "konteks", potongan itu harus ada di baris prosa tempat temuan (tanpa beda
+    huruf besar-kecil). Entri tanpa bab/konteks berlaku global (perilaku lama)."""
+    for a in abaikan:
+        if a["temuan"].lower() != str(t["temuan"]).lower():
+            continue
+        if a.get("kategori", t["kategori"]) != t["kategori"]:
+            continue
+        if a.get("bab") and a["bab"] != bab:
+            continue
+        if a.get("konteks") and a["konteks"].lower() not in teks_baris.lower():
+            continue
+        return True
+    return False
+
+
 def gerbang_eyd(berkas, peng):
     kode, log = jalankan(["python3", str(SKILL_EYD), str(berkas), "--json"], cwd=berkas.parent)
     try:
@@ -695,13 +714,13 @@ def gerbang_eyd(berkas, peng):
         catat("G-EYD", False, "keluaran pemeriksa tidak terbaca:\n" + log[-1500:])
         return []
     abaikan = peng.get("eyd-abaikan", [])
+    bab = berkas.name.split(".")[0]
+    baris_prosa = berkas.read_text(encoding="utf-8").splitlines()
 
     def diabaikan(t):
-        for a in abaikan:
-            if a["temuan"].lower() == str(t["temuan"]).lower() and \
-               a.get("kategori", t["kategori"]) == t["kategori"]:
-                return True
-        return False
+        n = t.get("baris") or 0
+        teks = baris_prosa[n - 1] if 0 < n <= len(baris_prosa) else ""
+        return eyd_diabaikan(t, abaikan, bab, teks)
 
     error = [t for t in data["temuan"] if t["tingkat"] == "ERROR" and not diabaikan(t)]
     warning = [t for t in data["temuan"] if t["tingkat"] == "WARNING" and not diabaikan(t)]
@@ -1906,9 +1925,12 @@ def gerbang_gaya_ajar(qmd):
     prosa, _ = pilah_qmd(teks)
     isi, sitasi, dalam_bacaan, dalam_kotak, dalam_math = [], 0, False, 0, False
     for _, b in prosa:
-        m = re.match(r"^#{1,6}\s+(.*)$", b)
+        m = re.match(r"^(#{1,6})\s+(.*)$", b)
         if m:
-            dalam_bacaan = bool(re.match(r"(?i)(bacaan lanjut|catatan bab|daftar pustaka|latihan)", m.group(1)))
+            # Sub-judul (###) di dalam Latihan/Bacaan lanjut tidak mengakhiri bagian itu:
+            # hanya judul setingkat atau lebih tinggi yang mengubah penanda.
+            if len(m.group(1)) <= 2:
+                dalam_bacaan = bool(re.match(r"(?i)(bacaan lanjut|catatan bab|daftar pustaka|latihan)", m.group(2)))
             continue
         if b.strip().startswith("$$"):
             dalam_math = not (b.strip().count("$$") == 2) and not dalam_math
@@ -1921,7 +1943,7 @@ def gerbang_gaya_ajar(qmd):
             continue
         if dalam_bacaan or dalam_kotak or re.match(r"\s*#\|", b):
             continue
-        sitasi += len(re.findall(r"\[@[^\]]*\]", b)) + len(re.findall(r"(?<![\[\w`])@(?!fig-|tbl-|eq-|sec-|Fig-|Tbl-|Eq-|Sec-)\w[\w:-]*", b))
+        sitasi += len(re.findall(r"\[@[^\]]*\]", b)) + len(re.findall(r"(?i)(?<![\[\w`])@(?!(?:fig|tbl|eq|sec|lst|thm|lem|cor|prp|cnj|def|exm|exr|sol|rem|alg)-)\w[\w:-]*", b))
         isi.append(b)
     paragraf = re.split(r"\n\s*\n", "\n".join(isi))
     kata_total, kal_semua = 0, []

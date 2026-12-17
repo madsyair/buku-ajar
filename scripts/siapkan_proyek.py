@@ -56,6 +56,36 @@ def tulis(tujuan, isi, timpa):
     print(f"  dibuat: {tujuan}")
 
 
+# Skill pendukung: eyd (G-EYD) dan humanizer-id (tahap bahasa dan gaya:
+# eyd -> humanizer-id -> eyd) wajib untuk naskah Indonesia; dataviz dianjurkan.
+DEPENDENSI = [("eyd", "SKILL_EYD", "scripts/periksa.py", True),
+              ("humanizer-id", "SKILL_HUMANIZER", "SKILL.md", True),
+              ("dataviz", "SKILL_DATAVIZ", "SKILL.md", False)]
+
+
+def cari_skill(nama, env, berkas):
+    """Lokasi berkas skill: variabel lingkungan, lalu folder skill dan plugin yang dikenal."""
+    import os
+    if os.environ.get(env):
+        return Path(os.environ[env])
+    rumah = Path.home() / ".claude"
+    calon = [rumah / "skills" / nama / berkas, Path("/mnt/skills/plugins") / nama / berkas]
+    calon += sorted((rumah / "plugins").glob(f"**/skills/{nama}/{berkas}"))
+    return next((c for c in calon if c.exists() and ".trash" not in c.parts), None)
+
+
+def cek_dependensi():
+    kurang_wajib = []
+    for nama, env, berkas, wajib in DEPENDENSI:
+        letak = cari_skill(nama, env, berkas)
+        status = f"ada: {letak}" if letak else ("TIDAK ADA (wajib)" if wajib else "tidak ada (dianjurkan)")
+        print(f"  skill {nama}: {status}")
+        if wajib and not letak:
+            kurang_wajib.append(f"{nama} (atau set {env})")
+    if kurang_wajib:
+        print("  PERINGATAN: pasang skill wajib sebelum menulis bab: " + ", ".join(kurang_wajib))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--proyek", required=True)
@@ -170,6 +200,7 @@ def main():
         print(f"  huruf: {f}")
     print(f"  huruf {k['huruf']}, profil {k['profil']}, ukuran {k['ukuran']}, "
           f"Word {huruf.nama_docx(k['huruf'], k['profil'], k['docx_huruf'], k['ukuran'])[0]}")
+    cek_dependensi()
     print("Selesai. Langkah berikut: isi naskah/00-brief.md, sesuaikan harness/konfig.json, "
           "lalu jalankan: bash harness/uji_harness.sh")
 
