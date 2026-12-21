@@ -2,15 +2,25 @@
 
 Bu Rina mencatat penjualan beras warungnya setiap malam. Pada suatu minggu ia hanya sempat mencatat tiga hari. Ia ingin tahu seberapa biasa angka itu. Kita akan membantunya menghitung.
 
-## Subbab tanpa pertanyaan {#sec-tanpa-tanya}
+## Pembuka tanya pertama {#sec-tanya-satu}
 
-Rerata dihitung dengan menjumlahkan semua pengamatan, lalu membaginya dengan banyaknya pengamatan. Hasilnya menggambarkan nilai tengah data. Rumus dan kodenya menyusul di bawah ini.
+Seberapa jauh rerata tiga hari mewakili penjualan sebulan? Kita memeriksanya dengan simpangan baku.
 
-Kalimat tanya di paragraf kedua tidak menolong. Mengapa demikian?
+## Pembuka tanya berurutan {#sec-tanya-dua}
 
-## Subbab dengan pertanyaan {#sec-dengan-tanya}
+Berapa hari yang perlu dicatat lagi? Banyaknya bergantung pada sebaran data.
 
-Seberapa jauh rerata tiga hari mewakili penjualan sebulan? Jawabannya bergantung pada sebaran data. Kita memeriksanya dengan simpangan baku.
+## Pembuka pernyataan {#sec-pernyataan}
+
+Rerata dihitung dengan menjumlahkan semua pengamatan, lalu membaginya dengan banyaknya pengamatan. Mengapa dibagi? Pembagian membuat hasilnya sebanding antarminggu.
+
+## Pembuka tanya ketiga {#sec-tanya-tiga}
+
+Apa akibatnya bila satu catatan salah tulis? Rerata ikut bergeser, sedangkan median hampir tetap.
+
+## Pembuka pengamatan {#sec-pengamatan}
+
+Catatan hari ketiga dua kali lebih besar daripada hari kedua. Selisih itu terjadi menjelang akhir pekan.
 
 ## Rangkuman {#sec-rangkuman-pertanyaan}
 

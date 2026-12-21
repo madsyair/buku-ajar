@@ -25,5 +25,6 @@
   {"pola": "\\bsampel MCMC\\b", "saran": "*draws* untuk keluaran MCMC (keputusan 2026-11-06)"}
  ],
  "pertanyaan_kecuali": ["Ringkasan", "Rangkuman", "Latihan", "Contoh utama", "Bacaan lanjut"],
+ "pembuka_tanya_maks": 0.3333,
  "kemasan": {}
 }

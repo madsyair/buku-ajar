@@ -46,8 +46,9 @@ gerbang baru ada di references/harness-dan-gerbang.md skill. Gerbang:
                (simbol tanpa keterangan, arti ganda, pemenggalan) untuk reviewer rumus
   G-STRUKTUR   pengantar bab 120+ kata (studi kasus/cerita), subbab ringkas
                (≤ subbab_maks_kata), Rangkuman/Ringkasan di akhir bab (bukan buku kunci)
-  G-PERTANYAAN (WARNING, tidak menggagalkan) subbab bernomor tanpa kalimat tanya di paragraf
-               prosa pertamanya; pengecualian judul: konfig "pertanyaan_kecuali"
+  G-PERTANYAAN (WARNING, tidak menggagalkan) pembuka subbab berupa kalimat tanya yang terlalu
+               sering (lebih dari konfig "pembuka_tanya_maks", bawaan sepertiga) atau di dua
+               subbab berurutan; pengecualian judul: konfig "pertanyaan_kecuali"
   G-SITASI-ULANG satu sumber disitasi sekali per paragraf prosa (berkas bab); WARNING pada tahap
                draf, GAGAL pada --tahap akhir; kalimat lanjutan tanpa @kunci dicatat di klaim.json
                dengan "sitasi_di" dan tetap diperiksa G-REFERENSI
@@ -86,6 +87,7 @@ Pemakaian:
 """
 import argparse
 import json
+import math
 import os
 import re
 import shutil
@@ -141,8 +143,9 @@ KONFIG_BAWAAN = {
     "kalimat_maks_kata": 35,
     "sitasi_per_1000_kata_maks": 4,
     # G-PERTANYAAN (WARNING): judul subbab (awalan, tanpa beda huruf besar/kecil) yang tidak
-    # diperiksa kalimat tanya di paragraf prosa pertamanya
+    # dihitung; bagian terbesar subbab isi yang boleh dibuka kalimat tanya
     "pertanyaan_kecuali": ["Ringkasan", "Rangkuman", "Latihan", "Contoh utama", "Bacaan lanjut"],
+    "pembuka_tanya_maks": 1 / 3,
     # Istilah yang sudah diputuskan penulis: pola regex -> saran (dan tanggal keputusan)
     "istilah_terlarang": [],
     # G-RUJUKAN-SERI: buku-buku dalam satu seri, {"buku": {"N": {"folder", "judul",
@@ -1657,8 +1660,10 @@ def _kata(baris):
 
 
 def peringatan_pertanyaan(teks):
-    """G-PERTANYAAN (WARNING): subbab bernomor (## atau ### tanpa .unnumbered) yang paragraf prosa
-    pertamanya tidak memuat kalimat tanya ('?' di luar kode dan rumus). Kembalikan daftar pesan."""
+    """G-PERTANYAAN (WARNING): pembuka subbab tidak harus kalimat tanya (keputusan penulis
+    2026-12-16). Yang ditandai pada subbab bernomor (## atau ### tanpa .unnumbered): dua subbab
+    berurutan yang kalimat pertamanya kalimat tanya ('?' di luar kode dan rumus), dan bab yang
+    lebih dari 'pembuka_tanya_maks' subbab isinya dibuka begitu. Kembalikan daftar pesan."""
     kecuali = [k.lower() for k in KONFIG["pertanyaan_kecuali"]]
     prosa, _ = pilah_qmd(teks)
     # kelompokkan baris per judul subbab bernomor
@@ -1684,9 +1689,10 @@ def peringatan_pertanyaan(teks):
         if dalam_math:
             continue
         saat_ini[2].append(b)
-    pesan = []
+    pesan, n_isi, dibuka_tanya, sebelumnya = [], 0, [], False
     for nomor, judul, baris in bagian:
         if any(judul.lower().startswith(k) for k in kecuali):
+            sebelumnya = False
             continue
         # paragraf prosa pertama: lewati baris kosong, pagar kotak, daftar, tabel, gambar, komentar
         paragraf, mulai = [], False
@@ -1704,9 +1710,21 @@ def peringatan_pertanyaan(teks):
             paragraf.append(bersihkan_baris_prosa(b))
         if not paragraf:
             continue  # subbab tanpa paragraf prosa (hanya daftar atau kode)
-        if "?" not in " ".join(paragraf):
-            pesan.append(f"baris {nomor}: subbab '{judul[:50]}' tidak dibuka pertanyaan wajar pembaca; "
-                         "paragraf prosa pertamanya tanpa kalimat tanya (siklus subbab, SKILL.md)")
+        n_isi += 1
+        pertama = kalimat(" ".join(" ".join(paragraf).split()))[:1]
+        tanya = bool(pertama) and re.search(r"\?[\"'”’)*_]*$", pertama[0]) is not None
+        if tanya:
+            dibuka_tanya.append(nomor)
+            if sebelumnya:
+                pesan.append(f"baris {nomor}: subbab '{judul[:50]}' dan subbab sebelumnya sama-sama dibuka "
+                             "kalimat tanya; ubah salah satunya (masalah konkret, pengamatan, pernyataan "
+                             "inti, atau sambungan)")
+        sebelumnya = tanya
+    maks = max(1, math.ceil(n_isi * KONFIG["pembuka_tanya_maks"] - 1e-9))
+    if len(dibuka_tanya) > maks:
+        pesan.append(f"{len(dibuka_tanya)} dari {n_isi} subbab isi dibuka kalimat tanya (sasaran paling "
+                     f"banyak {maks}): baris {', '.join(map(str, dibuka_tanya))}; pertahankan hanya yang "
+                     "sungguh ditanyakan pembaca (references/telaah-pertanyaan.md)")
     return pesan
 
 
@@ -1722,7 +1740,7 @@ def gerbang_pertanyaan(qmd):
         return []
     pesan = peringatan_pertanyaan(qmd.read_text(encoding="utf-8"))
     if pesan:
-        print(f"[PERINGATAN] G-PERTANYAAN: {len(pesan)} subbab")
+        print(f"[PERINGATAN] G-PERTANYAAN: {len(pesan)} temuan pembuka subbab")
         for p in pesan[:40]:
             print("    " + p)
     return pesan
