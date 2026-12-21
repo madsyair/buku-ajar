@@ -9,6 +9,14 @@ Isolasi: <subagen baru | tanpa isolasi konteks (dibaca ulang dari berkas)>.
 
 Kesan umum (2–3 kalimat).
 
+<!-- Metode dan format temuan: references/telaah-pertanyaan.md di skill buku-ajar. Laporkan
+hanya pertanyaan pembaca yang tidak terjawab dan dibutuhkan untuk melanjutkan membaca,
+ditambah kesalahan yang terbukti (rumus, angka, kode, kaidah). -->
+
+## Kalimat inti per subbab
+
+- N.1: <satu kalimat, disusun hanya dari naskah; tulis "tidak dapat disusun" bila gagal dan jadikan temuan>
+
 ## Ringkasan
 
 | Pemeriksaan | Hasil |
@@ -20,14 +28,21 @@ Temuan: **<n> MAYOR**, **<m> MINOR**.
 ## MAYOR
 
 **M1. <judul temuan singkat>** (baris <n>[, PDF hlm. <p>]).
-Kutipan: "<teks qmd>".
-Masalah: <mengapa salah/menyesatkan, dengan angka hitung ulang atau bukti>.
-Usulan: "<kalimat pengganti>" (atau tindakan).
+Kutipan: "<teks qmd, persis>".
+Pertanyaan pembaca: "<yang tidak terjawab>" (<klarifikasi | asumsi | alasan | sudut pandang | implikasi | batas | pembuka>); atau salah paham yang ditimbulkan bila isinya salah.
+Masalah: <mengapa salah/menyesatkan, dengan angka hitung ulang atau bukti; periksa dulu paragraf lain, kotak, gambar, dan bab yang dirujuk>.
+Teks pengganti: "<siap tempel>" (atau kode/tindakan yang dapat langsung dikerjakan; tandai bila menyentuh kalimat bersitasi).
 Sasaran perbaikan (multidisiplin): <ahli `<kode>` (substansi bidang) | pemadu (jembatan, notasi lintas bagian, alur, bahasa)>.
 
 ## MINOR
 
-1. **Baris <n>, <jenis>.** <masalah>. Usulan: <…>.
+1. **Baris <n>, <jenis>.** Kutipan: "<…>". Pertanyaan pembaca: "<…>". Teks pengganti: "<…>".
+
+## Pembuka berupa kalimat tanya (reviewer pedagogi dan penyunting gaya; peran lain bila mengganggu)
+
+| Baris | Kalimat pembuka | Putusan (PERTAHANKAN/UBAH) | Alasan | Pembuka pengganti |
+| --- | --- | --- | --- | --- |
+| … | … | … | … | … |
 
 ## Ambang yang diperiksa dan aman (reviewer isi/kode)
 
@@ -36,6 +51,10 @@ Sasaran perbaikan (multidisiplin): <ahli `<kode>` (substansi bidang) | pemadu (j
 ## Penjelasan ulang per subbab (pembaca pemula)
 
 - N.1: <≤ 5 kalimat dengan kata sendiri>; cocok/berbeda dengan maksud kerangka: <…>
+
+## Subbab yang diperiksa dan tidak bermasalah
+
+- N.2, N.5, …
 
 ## Yang sudah baik
 

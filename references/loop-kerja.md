@@ -6,7 +6,7 @@
 
 1. **Tidak ada yang meninjau tulisannya sendiri, dan tidak ada yang memperbaiki dari laporannya sendiri.** Pada buku multidisiplin, penulis ahli bidang tidak menjadi reviewer ahli atas bagiannya dan pemadu tidak meninjau bab paduannya. Peninjau adalah agen baru berkonteks bersih yang hanya membaca berkas (naskah, knit.md, PDF, registri), bukan penalaran penulis. Bila alat subagen tidak tersedia, ulasan dikerjakan berurutan dengan membaca ulang dari berkas, dan berkas ulasan mencatat "tanpa isolasi konteks" (contoh nyata: `bab01-pembaca-uji.md` seri). Ulasan seperti itu **tidak menggantikan** uji pembaca pemula independen (langkah 2a): di seri asal, audit tanpa isolasi oleh agen penulis-perbaikan melewatkan 35 MAYOR di 34 bab yang kemudian ditemukan pembaca berkonteks bersih.
 2. **Peninjau hanya membaca.** Peninjau tidak menyunting naskah, tidak menjalankan render, tidak menulis registri; hitung ulang dilakukan di scratchpad.
-3. **Temuan tertulis dan berstatus.** Setiap temuan berlabel MAYOR/MINOR, menyebut baris, kutipan, masalah, usulan. Penulis menanggapi setiap butir di bagian `## Tindak lanjut (tanggal)` berkas ulasan: diperbaiki (bagaimana), tidak diterapkan (alasan), atau diajukan ke penulis buku.
+3. **Temuan tertulis dan berstatus.** Setiap temuan berlabel MAYOR/MINOR, menyebut baris, kutipan, pertanyaan pembaca yang tidak terjawab (atau masalah yang terbukti), dan teks pengganti siap tempel (`references/telaah-pertanyaan.md`). Penulis menanggapi setiap butir di bagian `## Tindak lanjut (tanggal)` berkas ulasan: diperbaiki (bagaimana), tidak diterapkan (alasan), atau diajukan ke penulis buku.
 4. **Harness sebelum dan sesudah ulasan.** Ulasan dimulai hanya dari bab yang LULUS harness; perbaikan ditutup dengan harness LULUS lagi.
 5. **Kriteria berhenti terukur**, bukan "sudah cukup baik".
 
@@ -174,9 +174,10 @@ Lihat `assets/templat-laporan-ulasan.md`. Inti:
 Peninjau, profil, apa yang dibaca (qmd, knit.md, PDF hlm.), apa yang tidak dijalankan.
 ## Ringkasan (tabel pemeriksaan; jumlah MAYOR/MINOR)
 ## MAYOR
-**M1. <judul temuan>** (baris …) Kutipan … Masalah … Usulan …
+**M1. <judul temuan>** (baris …) Kutipan … Pertanyaan pembaca … Masalah … Teks pengganti …
 ## MINOR
 1. **Baris …** …
+## Subbab yang tidak bermasalah
 ## Yang sudah baik
 ## Tindak lanjut (tanggal)      ← diisi penulis bab (multidisiplin: ahli atau pemadu yang memperbaiki)
 - M1 — diperbaiki (ahli `ml`): …

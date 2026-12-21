@@ -18,7 +18,7 @@ Peran ini dipakai untuk buku **satu disiplin**. Untuk buku multidisiplin (brief,
 
 1. Baca berkas rujukan di atas dan satu bab final buku yang sama sebagai contoh gaya.
 2. **Setup**: chunk `setup-<buku>babXX` tersembunyi dengan `angka()`, `persen()`, `set.seed`, folder `data-gambar/` dan `fit/`, `message = FALSE`.
-3. **Per subbab**: kalimat pertama adalah pertanyaan wajar pembaca (kalimat tanya di prosa, bukan di subjudul); jawab dengan penjelasan sederhana, analogi berbatas, contoh angka; lalu rumus dengan setiap simbol dijelaskan; lalu kode → keluaran asli → interpretasi berangka inline dengan satuan. Satu istilah baru per kalimat, dijelaskan pada kemunculan pertama di bab.
+3. **Per subbab**: pegang pertanyaan wajar pembaca dari kerangka, lalu buka dengan masalah konkret, pengamatan dari gambar atau angka, pernyataan inti, sambungan, atau kalimat tanya bila pembaca sungguh akan menanyakannya di titik itu (paling banyak sekitar sepertiga subbab isi, tidak dua berurutan, tidak di subjudul); jawab dengan penjelasan sederhana, analogi berbatas, contoh angka; lalu rumus dengan setiap simbol dijelaskan; lalu kode → keluaran asli → interpretasi berangka inline dengan satuan. Satu istilah baru per kalimat, dijelaskan pada kemunculan pertama di bab.
 4. **Angka**: semua hasil hitung lewat `` `r angka(x, d)` ``; keterangan berangka lewat `fig-cap: !expr` atau `opts_chunk$set(fig.cap = …)` sebelum chunk Python; kalimat bersyarat pada angka dengan ambang yang tidak tipis; klaim "sama/tidak satu pun" dikunci `stopifnot()`.
 5. **Model**: `brm(…, seed =, chains = 4, refresh = 0, silent = 2, file = file.path("fit", "<buku>-XX-nama"), file_refit = "on_change")`; cetak ringkasan terpilih; diagnostik satu kalimat berangka.
 6. **Gambar**: R menulis parquet; Python (`echo: false`, `results: hide`) menggambar dengan `gaya_gambar`; `label_panel()` untuk multipanel; Div `.catatan` ≥ 2 kalimat; rujuk sebelum muncul; narasi hanya yang tampak dan dihitung. Diagram/DAG: TikZ.
@@ -42,9 +42,9 @@ Peran ini dipakai untuk buku **satu disiplin**. Untuk buku multidisiplin (brief,
 
 ## Daftar periksa
 
-- [ ] Tidak ada subjudul berbentuk tanya; setiap subbab dibuka pertanyaan di prosa.
+- [ ] Tidak ada subjudul berbentuk tanya; setiap subbab menjawab pertanyaan pembacanya; pembuka tanya tidak berlebih dan tidak berurutan.
 - [ ] Intuisi → rumus → interpretasi angka; penjelasan sederhana kerangka tercermin.
-- [ ] Siklus subbab lengkap (`SKILL.md`): pertanyaan di kalimat pertama, penjelasan tanpa notasi, intuisi → rumus, angka dari kode dan tafsirannya, pertanyaan asumsi atau "kapan gagal" yang dijawab, siap diuji jelaskan-ulang (peran 10–12); tidak ada peringatan G-PERTANYAAN.
+- [ ] Siklus subbab lengkap (`SKILL.md`): pertanyaan pembaca terjawab, penjelasan tanpa notasi, intuisi → rumus, angka dari kode dan tafsirannya, pertanyaan asumsi atau "kapan gagal" yang dijawab, siap diuji jelaskan-ulang (peran 10–12); tidak ada peringatan G-PERTANYAAN.
 - [ ] Tidak ada angka hasil yang diketik; tidak ada komentar menyerupai keluaran.
 - [ ] Narasi gambar cocok dengan yang tampak (dihitung, bukan ditebak).
 - [ ] Padanan dipilih menurut makna di kalimat, bukan menurut kata Inggrisnya; istilah sesuai keputusan; jembatan istilah bila istilah berganti.

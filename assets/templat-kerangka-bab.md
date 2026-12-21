@@ -19,7 +19,8 @@ Target: ±<…> kata prosa, <…> gambar data (Python) + <…> TikZ, <…> tabel
 ## Subbab
 
 1. `sec-…-<kode>-NN` <Subjudul frasa, bukan kalimat tanya>
-   - **Pertanyaan pembaca** (kalimat pertama prosa): "<…?>"
+   - **Pertanyaan pembaca** (alat berpikir; dijawab subbab): "<…?>"
+   - **Pembuka prosa**: <masalah konkret | pengamatan | pernyataan inti | sambungan | kalimat tanya>
    - **Penjelasan sederhana** (2–5 kalimat, tanpa notasi): …
    - Isi berurutan: intuisi (contoh/data/analogi + batasnya) → rumus (simbol dijelaskan) → kode → interpretasi angka.
    - Klaim bersumber: <isi> [@kunci] (lokasi untuk registri: bag. …).

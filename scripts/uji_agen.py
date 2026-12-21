@@ -4,7 +4,8 @@
 Memeriksa: setiap berkas punya frontmatter sah (name, description, model dengan
 nilai opus/sonnet/haiku/fable, tools bila ada), name = nama berkas, isi merujuk
 ke agents/NN-*.md yang ada, dan setiap peran di agents/ (kecuali 00-orkestrator,
-yang adalah sesi utama) punya tepat satu pasangan.
+yang adalah sesi utama) punya tepat satu pasangan. Di skill, setiap peran penelaah
+(PENELAAH) dan pasangannya juga harus merujuk ke references/telaah-pertanyaan.md.
 Pemakaian:
   python3 scripts/uji_agen.py                 # di skill: folder claude-agents/
   python3 harness/uji_agen.py                 # di proyek: .claude/agents/buku-ajar-*.md
@@ -18,6 +19,9 @@ import sys
 from pathlib import Path
 
 MODEL = {"opus", "sonnet", "haiku", "fable"}
+RUJUKAN_TELAAH = "references/telaah-pertanyaan.md"
+PENELAAH = {"03", "05", "06", "07", "08", "09", "10", "11", "12", "15", "16", "17", "18", "19",
+            "20", "21", "22", "24", "25"}
 
 
 def frontmatter(teks):
@@ -71,6 +75,17 @@ def uji(skill, folder):
     return salah, len(berkas)
 
 
+def uji_telaah(skill):
+    """Peran penelaah dan pasangannya merujuk ke metode telaah bersama (hanya di skill)."""
+    salah = [] if (skill / RUJUKAN_TELAAH).exists() else [f"{RUJUKAN_TELAAH} tidak ada"]
+    for nomor in sorted(PENELAAH):
+        for pola in (f"agents/{nomor}-*.md", f"claude-agents/buku-ajar-{nomor}-*.md"):
+            for b in sorted(skill.glob(pola)):
+                if RUJUKAN_TELAAH not in b.read_text(encoding="utf-8"):
+                    salah.append(f"{pola.split('/')[0]}/{b.name}: tidak merujuk ke {RUJUKAN_TELAAH}")
+    return salah
+
+
 def cari_skill(akar):
     for c in (os.environ.get("BUKU_AJAR_SKILL"),
               (akar / "harness" / "skill-asal.txt").read_text().strip()
@@ -95,6 +110,8 @@ if __name__ == "__main__":
         if skill is None:
             print("peringatan: skill tidak ditemukan; pasangan dengan agents/ tidak diperiksa")
     salah, n = uji(skill, folder)
+    if (ini.parent / "claude-agents").is_dir():
+        salah += uji_telaah(skill)
     for s in salah:
         print("SALAH:", s)
     if salah:

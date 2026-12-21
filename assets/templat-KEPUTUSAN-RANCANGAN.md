@@ -7,7 +7,8 @@ Berkas ini mencatat keputusan sesudah rancangan seri/buku. Bila bertentangan den
 Rincian: skill buku-ajar `references/aturan-gaya-dan-tampilan.md` dan `references/istilah-statistika.md`.
 
 - Judul tabel dan gambar singkat (≤ 12 kata, satu frasa); penjelasan di Div `.catatan`; panel (a), (b) — G-JUDUL.
-- Judul bab dan subjudul bukan kalimat tanya; pertanyaan di kalimat pertama prosa — G-JUDUL.
+- Judul bab dan subjudul bukan kalimat tanya; G-JUDUL.
+- Pembuka subbab tidak harus kalimat tanya; pembuka tanya paling banyak sekitar sepertiga subbab isi dan tidak dua berurutan — G-PERTANYAAN (WARNING).
 - Sitasi penulis–tahun tanpa lokasi; subjek pernyataan bersitasi hanya penulis orang — G-SITASI, G-ATRIBUSI.
 - Tanpa koma sebelum penghubung subordinatif bila induk mendahului anak kalimat — G-KONJUNGSI.
 - "persamaan" huruf kecil di tengah kalimat — G-PERSAMAAN.

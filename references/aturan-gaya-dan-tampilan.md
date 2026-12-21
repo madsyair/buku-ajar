@@ -8,7 +8,7 @@ Daftar isi: 1 Prosa dan alur · 2 Judul dan subjudul · 3 Tabel dan gambar · 4 
 
 | Aturan | Gerbang |
 |---|---|
-| Alur setiap subbab digerakkan oleh **pertanyaan wajar pembaca**. Pertanyaan itu ditulis sebagai kalimat tanya di kalimat pertama prosa subbab (atau tersirat di kalimat pembuka paragraf), lalu dijawab dengan penjelasan sederhana, analogi, dan contoh angka **sebelum** rumus. | reviewer isi, pembaca |
+| Alur setiap subbab digerakkan oleh **pertanyaan wajar pembaca**. Pembuka subbab **tidak harus** kalimat tanya (keputusan penulis 2026-12-16): boleh masalah konkret, pengamatan dari gambar atau angka, pernyataan inti, atau sambungan. Kalimat tanya dipakai bila pembaca sungguh akan menanyakannya di titik itu, paling banyak sekitar sepertiga subbab isi, dan tidak di dua subbab berurutan. Pertanyaannya dijawab dengan penjelasan sederhana, analogi, dan contoh angka **sebelum** rumus. | G-PERTANYAAN (WARNING), reviewer isi, pedagogi, pembaca |
 | Pola tiga langkah: **intuisi → rumus → interpretasi angka** dari kode buku sendiri. | reviewer isi |
 | Setiap subbab harus dapat dijelaskan ulang oleh pembaca sasaran dalam 2–5 kalimat sederhana. Bila pembaca uji gagal, subbab ditulis ulang, bukan ditambah istilah. | pembaca |
 | Nama teknik pengajaran (label internal skill: "Sokratik", "Feynman", "Socrates", "teknik Feynman", "pertanyaan Socrates") **tidak pernah** ditulis di naskah buku, di judul, di latihan, atau di berkas proyek buku. Teknik bekerja tanpa label. | G-LARANGAN |
@@ -26,7 +26,7 @@ Daftar isi: 1 Prosa dan alur · 2 Judul dan subjudul · 3 Tabel dan gambar · 4 
 
 | Aturan | Gerbang |
 |---|---|
-| Judul bab dan subjudul **bukan kalimat tanya** (tanpa "?"). Tulis frasa pernyataan; pertanyaannya pindah ke kalimat pertama prosa. | G-JUDUL |
+| Judul bab dan subjudul **bukan kalimat tanya** (tanpa "?"). Tulis frasa pernyataan; pertanyaannya dijawab di prosa. | G-JUDUL |
 | Judul bab: frasa nomina yang menamai topik/model, pola sejajar antarbab ("Model X untuk Y", "Regresi untuk Respons Biner"), kapital tiap kata kecuali kata tugas, ringkas. Contoh: "Pemilihan Prior", bukan "Memilih Prior"; "Model Beta–Binomial untuk Proporsi", bukan "Mengestimasi Proporsi: Model Beta–Binomial". | editor |
 | Subjudul: huruf kapital hanya di awal (gaya kalimat), frasa, tanpa titik. Istilah asing di subjudul tetap miring. | editor |
 | Subjudul baku bab (berlabel tetap): Tujuan belajar (kotak), Contoh utama, Ringkasan, Latihan. Subjudul enam langkah contoh utama `{.unnumbered}`. | editor |

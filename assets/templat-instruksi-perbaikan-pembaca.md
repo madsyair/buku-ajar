@@ -19,6 +19,8 @@ Untuk setiap bab:
    naskah dan hasil kode, hitung ulang dengan R bila temuan menyangkut angka, cek kutipan di
    registri klaim bila menyangkut sumber. Temuan yang ternyata keliru: tulis
    "tidak diterapkan" beserta buktinya (angka hitung ulang, baris, kutipan).
+   Teks pengganti di laporan adalah usulan: periksa bahwa ia menjawab pertanyaan pembaca di
+   temuan itu dan cocok dengan keputusan istilah, sitasi, dan angka inline sebelum ditempel.
 3. Tutup semua MAYOR yang sah. Bila ada kesalahan angka atau ketidakcocokan kode, perbaiki
    kodenya dan biarkan angka dihitung inline. Perbaiki MINOR yang kecil dan jelas. MINOR
    yang butuh contoh baru atau keputusan penulis: **tunda** dengan alasan dan nilai bawaan

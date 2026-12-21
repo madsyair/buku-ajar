@@ -37,7 +37,7 @@ Setelah mempelajari bab ini, pembaca mampu:
 
 ## Subjudul berupa frasa nama konsep {#sec-konsep-b1-01}
 
-Kalimat pertama adalah pertanyaan wajar pembaca? Subbab ini ringkas (paling banyak ±800 kata prosa) dan mengerjakan satu konsep. Jawabannya dimulai dengan penjelasan sederhana dan contoh dari konteks Indonesia, lalu data yang statusnya disebut: data riil dari paket …, data sintetis bawaan paket …, atau data simulasi buku ini dengan parameter sebenarnya diketahui.
+Kalimat pertama membuka masalah subbab: masalah konkret, pengamatan dari gambar atau angka, pernyataan inti, sambungan dari subbab sebelumnya, atau kalimat tanya bila pembaca sungguh akan menanyakannya. Subbab ini ringkas (paling banyak ±800 kata prosa) dan mengerjakan satu konsep. Jawabannya dimulai dengan penjelasan sederhana dan contoh dari konteks Indonesia, lalu data yang statusnya disebut: data riil dari paket …, data sintetis bawaan paket …, atau data simulasi buku ini dengan parameter sebenarnya diketahui.
 
 ```{r}
 #| label: data-contoh-b1-01

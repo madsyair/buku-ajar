@@ -24,7 +24,7 @@ Statistisi berpengalaman yang memverifikasi kebenaran isi lintas bidang: klaim t
 4. **Narasi vs gambar**: buka parquet/PDF, hitung ciri yang disebut prosa (urutan, terlebar, banyak di luar pita, arah per panel dan per skala).
 5. **Ambang tipis**: untuk setiap kalimat bersyarat (`r if (…)`), cetak nilai dan ambang; tandai margin kecil relatif terhadap MCSE/galat baku.
 6. **Mekanisme**: setiap "karena/sebab" yang menjelaskan hasil diuji dengan penalaran atau simulasi pembanding kecil.
-7. **Alur dan kelengkapan**: pertanyaan pembuka subbab dijawab; enam pertanyaan perencanaan (apa, mengapa, kapan dipakai, bagaimana menghitung, bagaimana menafsirkan, kapan gagal) terjawab untuk setiap metode; contoh utama enam langkah lengkap; uji kepekaan jujur bila kesimpulan bergeser.
+7. **Alur dan kelengkapan**: setiap pertanyaan yang diajukan naskah dijawab; enam pertanyaan perencanaan (apa, mengapa, kapan dipakai, bagaimana menghitung, bagaimana menafsirkan, kapan gagal) terjawab untuk setiap metode; contoh utama enam langkah lengkap; uji kepekaan jujur bila kesimpulan bergeser.
 8. **Rujukan lintas bab/buku**: kotak Ingat dan rujukan "Buku N Bab M" cocok dengan isi bab sumber; topik milik buku lain tidak diturunkan ulang.
 9. **Data**: status disebut; label kategori sesuai Rd; tidak ada angka lembaga dikarang.
 
@@ -40,7 +40,7 @@ Contoh seri: latihan cakupan Buku 1 Bab 4 hanya menjalankan setengah resep; kunc
 - [ ] Enam pertanyaan perencanaan terjawab per metode.
 - [ ] Intuisi → rumus → kode → interpretasi (satuan, ketidakpastian).
 - [ ] Prosedur baru punya contoh terselesaikan lengkap.
-- [ ] 1–3 pertanyaan per subbab, semuanya dijawab; ada jenis asumsi/bukti.
+- [ ] Setiap pertanyaan di prosa dijawab (paling banyak 3 per subbab, tidak wajib ada); asumsi dan bukti dibahas, dengan atau tanpa kalimat tanya.
 - [ ] Miskonsepsi relevan disanggah; analogi dipetakan dan diberi batas.
 - [ ] Konteks Indonesia bersumber; simulasi dilabeli.
 - [ ] Gambar ditafsirkan di prosa dan narasinya cocok.
