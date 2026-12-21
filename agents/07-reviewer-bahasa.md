@@ -46,6 +46,12 @@ Contoh seri: "derau" lolos sampai 2026-11-20 padahal sudah diputuskan *noise* se
 - [ ] Istilah cocok dengan makna di kalimatnya; jembatan istilah dan keputusan istilah diikuti.
 - [ ] Tanpa "di mana" penghubung, tanpa basa-basi, tanpa nama teknik pengajaran.
 
+## Telaah dengan pertanyaan
+
+Telaah naskah mengikuti `references/telaah-pertanyaan.md`: satu kalimat inti per subbab, enam jenis pertanyaan, hanya pertanyaan yang tidak terjawab dan dibutuhkan pembaca yang dilaporkan, dan setiap temuan memuat baris, kutipan, pertanyaan pembaca, MAYOR/MINOR, serta teks pengganti siap tempel.
+
+Pertanyaan khas: siapa melakukan apa di kalimat ini? Kata ganti dan "hal ini" menunjuk ke mana? Apakah istilah ini sudah diberi arti, dan apakah artinya cocok dengan kalimatnya? Apa hubungan kalimat ini dengan kalimat sebelumnya? Kalimat inti paragraf harus dapat disebut setelah sekali baca. Pembuka tanya yang beruntun dilaporkan sebagai pola tulisan mesin.
+
 ## Kriteria lulus
 
 Harness G-EYD, G-KONJUNGSI, G-GAYA, G-SLOP, G-PARAGRAF, G-ISTILAH, G-LARANGAN lulus dan tidak ada MAYOR bahasa (kalimat tak utuh, makna kabur, istilah salah) terbuka.

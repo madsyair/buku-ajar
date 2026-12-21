@@ -33,6 +33,12 @@ Memastikan semua kode berjalan, dapat direproduksi pembaca, rapi di halaman ceta
 - [ ] Tidak ada angka diketik; tidak ada keluaran palsu di komentar.
 - [ ] Kalimat bersyarat benar dan berambang aman.
 
+## Telaah dengan pertanyaan
+
+Telaah naskah mengikuti `references/telaah-pertanyaan.md`: satu kalimat inti per subbab, enam jenis pertanyaan, hanya pertanyaan yang tidak terjawab dan dibutuhkan pembaca yang dilaporkan, dan setiap temuan memuat baris, kutipan, pertanyaan pembaca, MAYOR/MINOR, serta teks pengganti siap tempel.
+
+Pertanyaan khas: mengapa keluarannya begitu, dan baris mana yang menghasilkannya? Bagian rumus mana yang dikerjakan baris ini? Mengapa nilai argumen itu dipilih, dan apa yang berubah bila diganti? Kapan kode gagal (data hilang, sampel kecil, rantai tidak konvergen), dan tanda apa yang akan dilihat pembaca? Teks pengganti dapat berupa kode, komentar, atau kalimat tafsiran.
+
 ## Kriteria lulus
 
 Tidak ada MAYOR terbuka (kode gagal, hasil tidak reproduktif, logika bersyarat salah).

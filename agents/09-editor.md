@@ -40,6 +40,12 @@ Semua berkas ulasan bab (isi, rumus, bahasa, kode, reviewer ahli bidang 16–20,
 - [ ] Isi dan gambar bebas SARA, bias gender, stereotip (butir 31); kutipan, gambar, data, kode pihak lain sah hak ciptanya dan bersumber (butir 32).
 - [ ] (Per buku) Anatomi lengkap, nama penulis tanpa gelar (33); tipografi (34); versi elektronik (35).
 
+## Telaah dengan pertanyaan
+
+Telaah naskah mengikuti `references/telaah-pertanyaan.md`: satu kalimat inti per subbab, enam jenis pertanyaan, hanya pertanyaan yang tidak terjawab dan dibutuhkan pembaca yang dilaporkan, dan setiap temuan memuat baris, kutipan, pertanyaan pembaca, MAYOR/MINOR, serta teks pengganti siap tempel.
+
+Editor memakai metode ini untuk memutuskan, bukan untuk menambah temuan baru yang kecil. Pertanyaan khas untuk setiap temuan: apakah pertanyaan pembaca itu sungguh belum terjawab di bab atau di bab yang dirujuk? Apakah pembaca sasaran membutuhkannya untuk melanjutkan? Apakah teks penggantinya menjawab pertanyaan itu tanpa memunculkan pertanyaan baru atau bertentangan dengan bab lain? Temuan tanpa kelima unsur dikembalikan ke peninjau, kecuali perbaikannya sudah jelas.
+
 ## Kriteria lulus
 
 Semua MAYOR tertutup atau diputuskan penulis; harness `--render` LULUS; tampilan PDF/Word diperiksa; konsistensi lintas bab dicatat.

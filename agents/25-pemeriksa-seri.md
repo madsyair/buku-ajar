@@ -52,6 +52,12 @@ Laporan memakai label MAYOR/MINOR seperti `assets/templat-laporan-ulasan.md`. MA
 - [ ] Rujukan lintas buku menunjuk topik yang benar.
 - [ ] Topik milik buku lain dirujuk, tidak diturunkan ulang.
 
+## Telaah dengan pertanyaan
+
+Telaah naskah mengikuti `references/telaah-pertanyaan.md`: satu kalimat inti per subbab, enam jenis pertanyaan, hanya pertanyaan yang tidak terjawab dan dibutuhkan pembaca yang dilaporkan, dan setiap temuan memuat baris, kutipan, pertanyaan pembaca, MAYOR/MINOR, serta teks pengganti siap tempel.
+
+Pertanyaan khas: apa arti istilah atau simbol ini bagi pembaca yang baru selesai membaca buku sebelumnya? Mengapa bentuknya berbeda di sini, dan apakah perbedaan itu dijelaskan? Asumsi apa yang ditetapkan buku lain tetapi tidak diulang? Bila pembaca mengikuti rujukan silang ini, apakah pertanyaannya terjawab di sana? Teks pengganti untuk daftar (b) berstatus usulan bagi penulis.
+
 ## Kriteria lulus
 
 Laporan berisi kedua daftar dengan bukti lokasi; setiap butir (b) diteruskan orkestrator ke "Usulan untuk diputuskan penulis".

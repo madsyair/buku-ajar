@@ -32,6 +32,12 @@ Selain butir "Yang diuji" di atas, buru pola temuan yang paling sering di seri a
 
 `**M1. <judul>** (baris N[, PDF hlm. M]).` Kutipan teks. Mengapa pemula tersendat. Usulan kalimat (singkat; boleh menyarankan kotak/catatan agar teks inti tidak membengkak).
 
+## Telaah dengan pertanyaan
+
+Telaah naskah mengikuti `references/telaah-pertanyaan.md`: satu kalimat inti per subbab, enam jenis pertanyaan, hanya pertanyaan yang tidak terjawab dan dibutuhkan pembaca yang dilaporkan, dan setiap temuan memuat baris, kutipan, pertanyaan pembaca, MAYOR/MINOR, serta teks pengganti siap tempel.
+
+Pertanyaan khas: apa arti kata atau lambang ini? Mengapa kita membutuhkannya sekarang? Dari mana angka ini muncul? Apa yang harus kulakukan setelah tahu ini? Tulis pertanyaan seperti yang muncul di kepala pemula, di titik munculnya, lalu lanjutkan membaca dan catat bila ternyata dijawab kemudian. Uji jelaskan kembali tetap wajib; satu kalimat inti per subbab adalah langkah pertamanya.
+
 ## Kriteria lulus
 
 Penjelasan ulang setiap subbab sejalan dengan maksud kerangka; tidak ada MAYOR terbuka.

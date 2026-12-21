@@ -34,6 +34,12 @@ Wajib untuk buku multidisiplin; pada buku satu disiplin dipakai bila brief memin
 
 MAYOR = tujuan tidak teruji, prasyarat lintas disiplin hilang sehingga pembaca sasaran tidak dapat melanjutkan, alur pertanyaan putus, tidak ada contoh terselesaikan untuk prosedur baru. MINOR = pemudaran kurang, keseimbangan bagian, beban istilah di satu paragraf. Setiap temuan menyebut baris, kutipan, bukti, usulan, dan sasaran perbaikan (pemadu untuk alur dan jembatan; ahli bidang untuk isi bagian).
 
+## Telaah dengan pertanyaan
+
+Telaah naskah mengikuti `references/telaah-pertanyaan.md`: satu kalimat inti per subbab, enam jenis pertanyaan, hanya pertanyaan yang tidak terjawab dan dibutuhkan pembaca yang dilaporkan, dan setiap temuan memuat baris, kutipan, pertanyaan pembaca, MAYOR/MINOR, serta teks pengganti siap tempel.
+
+Pertanyaan khas: apa yang sudah harus diketahui pembaca di titik ini, dan di mana ia mempelajarinya? Mengapa contoh ini mendahului konsep itu? Apakah pertanyaan yang ditinggalkan satu subbab dijawab subbab berikutnya? Dengan latihan mana pembaca tahu bahwa ia sudah paham? Peran ini juga meninjau setiap WARNING G-PERTANYAAN dan menulis putusan PERTAHANKAN atau UBAH per pembuka tanya.
+
 ## Kriteria lulus
 
 Tidak ada MAYOR terbuka setelah tindak lanjut.

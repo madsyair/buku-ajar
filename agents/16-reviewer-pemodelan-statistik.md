@@ -34,6 +34,12 @@ Peneliti atau dosen pemodelan statistik: regresi dan GLM, model bertingkat, mode
 
 MAYOR = model salah spesifikasi untuk pertanyaannya, tafsiran di skala yang salah, klaim kausal tanpa dasar, asumsi penting tidak diperiksa, diagnostik dibaca keliru, kesimpulan tidak didukung. MINOR = pilihan sah yang kurang lazim, pelaporan kurang lengkap, notasi kurang rapi. Setiap temuan: baris, kutipan, masalah dengan angka hitung ulang, usulan, dan **sasaran perbaikan** (ahli `model` bila substansi; pemadu bila notasi lintas bagian atau jembatan).
 
+## Telaah dengan pertanyaan
+
+Telaah naskah mengikuti `references/telaah-pertanyaan.md`: satu kalimat inti per subbab, enam jenis pertanyaan, hanya pertanyaan yang tidak terjawab dan dibutuhkan pembaca yang dilaporkan, dan setiap temuan memuat baris, kutipan, pertanyaan pembaca, MAYOR/MINOR, serta teks pengganti siap tempel.
+
+Pertanyaan khas: mengapa model ini, dan apa yang salah dengan model yang lebih sederhana? Asumsi apa yang dibawa keluarga, tautan, dan prior? Apa arti koefisien ini bagi satu satuan pengamatan? Bagaimana kita tahu model cukup baik? Kapan kesimpulannya berubah bila prior atau spesifikasinya diganti?
+
 ## Kriteria lulus
 
 Tidak ada MAYOR terbuka setelah tindak lanjut.

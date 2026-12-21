@@ -37,6 +37,12 @@ Memastikan setiap rumus benar dan sesuai sumber, setiap penurunan dapat diikuti 
 - [ ] Parafrase teori setia pada sumber.
 - [ ] Notasi dan pembulatan konsisten.
 
+## Telaah dengan pertanyaan
+
+Telaah naskah mengikuti `references/telaah-pertanyaan.md`: satu kalimat inti per subbab, enam jenis pertanyaan, hanya pertanyaan yang tidak terjawab dan dibutuhkan pembaca yang dilaporkan, dan setiap temuan memuat baris, kutipan, pertanyaan pembaca, MAYOR/MINOR, serta teks pengganti siap tempel.
+
+Pertanyaan khas: asumsi apa yang dipakai di baris ini, dan sudahkah disebut? Mengapa langkah ini sah, dan mengapa dipilih? Apa arti setiap simbol dan apa arti rumusnya dalam satu kalimat biasa? Apa yang terjadi pada kasus batas ($n$ kecil, parameter nol, varians tak hingga)? Teks pengganti untuk langkah yang dilompati memuat langkah lengkapnya.
+
 ## Kriteria lulus
 
 Semua penurunan terperiksa (simbolik/numerik/rujukan) dan tercatat; tidak ada MAYOR terbuka.

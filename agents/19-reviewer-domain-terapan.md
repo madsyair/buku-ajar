@@ -42,6 +42,12 @@ Contoh isian ringkas: ekonomi (ukuran inflasi, upah riil, elastisitas, ekonometr
 
 MAYOR = definisi domain salah, tafsiran yang menyesatkan praktisi, anjuran melampaui bukti, angka domain tanpa sumber. MINOR = konteks kurang tepat, satuan kurang jelas, rujukan domain kurang. Setiap temuan menyebut baris, kutipan, bukti, usulan, dan sasaran perbaikan (ahli domain atau pemadu).
 
+## Telaah dengan pertanyaan
+
+Telaah naskah mengikuti `references/telaah-pertanyaan.md`: satu kalimat inti per subbab, enam jenis pertanyaan, hanya pertanyaan yang tidak terjawab dan dibutuhkan pembaca yang dilaporkan, dan setiap temuan memuat baris, kutipan, pertanyaan pembaca, MAYOR/MINOR, serta teks pengganti siap tempel.
+
+Pertanyaan khas: apa arti ukuran ini bagi praktisi bidangnya? Mengapa besaran atau arah efeknya masuk akal? Penjelasan lain apa yang akan diajukan ahli domain? Keputusan apa yang boleh dan tidak boleh diambil dari hasil ini?
+
 ## Kriteria lulus
 
 Tidak ada MAYOR terbuka setelah tindak lanjut.
