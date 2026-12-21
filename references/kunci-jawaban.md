@@ -55,6 +55,7 @@ Satu agen pemeriksa per buku kunci (konteks bersih), hanya membaca:
 - memeriksa program Stan dengan `stanc` bila ada;
 - menjumlahkan semua rubrik (harus 10), memeriksa setiap latihan memuat `> **Jawaban akhir:**`;
 - memeriksa istilah terlarang dan istilah keputusan;
+- menelaah pembahasan dengan pertanyaan mahasiswa yang salah menjawab (`telaah-pertanyaan.md`): mengapa langkah ini, asumsi apa yang dipakai, di mana jawaban lain keliru, dan apakah rubrik menjelaskan mengapa skornya sebagian;
 - melaporkan MAYOR/MINOR per bab dengan tabel ringkas jumlah temuan; temuan yang menyangkut soal diteruskan ke `temuan-soal.md`.
 
 ## Alur kerja

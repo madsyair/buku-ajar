@@ -56,11 +56,13 @@ temuan=$(python3 -c "import sys, pathlib; sys.path.insert(0, 'harness'); import 
 harness.gerbang_konjungsi(pathlib.Path('harness/uji-buku/babkonjungsi.qmd'), harness.muat_pengecualian())" | grep -o "baris [0-9]*:" | tr '\n' ' ')
 # ", jadi" di tengah kalimat (EYD V B.5) ditandai (baris 7)
 if [ "$temuan" = "baris 3: baris 7: " ]; then echo "benar: konjungsi lintas kalimat dan ', jadi'"; else echo "SALAH: konjungsi seharusnya baris 3 dan 7 (dapat: $temuan)"; status=1; fi
-# G-PERTANYAAN (WARNING, tidak menggagalkan): hanya subbab tanpa pertanyaan di paragraf
-# prosa pertamanya yang ditandai (babpertanyaan, baris 5); babbaik tidak memicu peringatan.
+# G-PERTANYAAN (WARNING, tidak menggagalkan): pembuka subbab tidak harus kalimat tanya.
+# babpertanyaan: pembuka tanya di baris 5, 9, dan 17; yang ditandai hanya pasangan berurutan
+# (baris 9) dan jumlahnya (3 dari 5, sasaran paling banyak 2). Kalimat tanya sesudah kalimat
+# pertama (baris 13) tidak dihitung; babbaik tidak memicu peringatan.
 temuan=$(python3 -c "import sys, pathlib; sys.path.insert(0, 'harness'); import harness
-for p in harness.peringatan_pertanyaan(pathlib.Path('harness/uji-buku/babpertanyaan.qmd').read_text(encoding='utf-8')): print(p)" | grep -o "baris [0-9]*:" | tr '\n' ' ')
-if [ "$temuan" = "baris 5: " ]; then echo "benar: G-PERTANYAAN hanya menandai subbab tanpa pertanyaan"; else echo "SALAH: G-PERTANYAAN seharusnya hanya baris 5 (dapat: $temuan)"; status=1; fi
+for p in harness.peringatan_pertanyaan(pathlib.Path('harness/uji-buku/babpertanyaan.qmd').read_text(encoding='utf-8')): print(p)" | grep -oE "^baris [0-9]*:|^[0-9]+ dari [0-9]+|baris [0-9]+, [0-9, ]+" | tr '\n' ' ')
+if [ "$temuan" = "baris 9: 3 dari 5 baris 5, 9, 17 " ]; then echo "benar: G-PERTANYAAN menandai pembuka tanya berurutan dan berlebih"; else echo "SALAH: G-PERTANYAAN seharusnya baris 9 dan 3 dari 5 (dapat: $temuan)"; status=1; fi
 temuan=$(python3 -c "import sys, pathlib; sys.path.insert(0, 'harness'); import harness
 print(len(harness.peringatan_pertanyaan(pathlib.Path('harness/uji-buku/babbaik.qmd').read_text(encoding='utf-8'))))")
 if [ "$temuan" = "0" ]; then echo "benar: babbaik tanpa peringatan G-PERTANYAAN"; else echo "SALAH: babbaik memicu $temuan peringatan G-PERTANYAAN"; status=1; fi

@@ -26,6 +26,12 @@ Bab kelompok sendiri (qmd dan PDF); brief dan keputusan istilah buku; `_bersama/
 - [ ] Narasi cocok dengan gambar; ciri yang disebut dihitung.
 - [ ] Tidak ada perubahan isi/angka bab selain kalimat rujukan dan penghubung.
 
+## Telaah dengan pertanyaan
+
+Telaah naskah mengikuti `references/telaah-pertanyaan.md`: satu kalimat inti per subbab, enam jenis pertanyaan, hanya pertanyaan yang tidak terjawab dan dibutuhkan pembaca yang dilaporkan, dan setiap temuan memuat baris, kutipan, pertanyaan pembaca, MAYOR/MINOR, serta teks pengganti siap tempel.
+
+Pertanyaan khas: apa yang harus dibayangkan pembaca di kalimat ini, dan dapatkah dibayangkan tanpa gambar? Satu hal apa yang harus tampak dari gambar ini? Mengapa sumbu, skala, atau panelnya begitu? Salah baca apa yang mungkin terjadi? Pada audit, unsur 5 berupa rancangan gambar, judul, catatan, atau kalimat rujukan yang siap dipakai.
+
 ## Kriteria lulus
 
 Audit tercatat; harness LULUS; setelah render (orkestrator), pembaca/editor tidak menemukan MAYOR tampilan.

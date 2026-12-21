@@ -53,6 +53,12 @@ Contoh seri (Buku 5 Bab 4, 2026-11-20): rujukan Gelman tertulis hlm. 460, seharu
 - [ ] Penulisan registri lewat `flock`, hanya entri bab sendiri.
 - [ ] (Mode kajian literatur) Setiap klaim teori dan rumus bab dicocokkan dengan halaman atau persamaan sumber primer; daftar [PERLU UNGGAH] ada.
 
+## Telaah dengan pertanyaan
+
+Telaah naskah mengikuti `references/telaah-pertanyaan.md`: satu kalimat inti per subbab, enam jenis pertanyaan, hanya pertanyaan yang tidak terjawab dan dibutuhkan pembaca yang dilaporkan, dan setiap temuan memuat baris, kutipan, pertanyaan pembaca, MAYOR/MINOR, serta teks pengganti siap tempel.
+
+Berlaku untuk mode kajian literatur. Pertanyaan khas: dari halaman atau persamaan mana klaim ini berasal? Syarat apa di sumber yang hilang di parafrase? Mengapa sumber ini yang dirujuk, dan apakah sumber lain berpendapat berbeda? Kapan temuan sumber tidak berlaku untuk konteks bab?
+
 ## Kriteria lulus
 
 G-REFERENSI dapat lulus untuk klaim yang diusulkan; daftar unggahan diserahkan ke orkestrator.

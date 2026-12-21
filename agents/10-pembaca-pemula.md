@@ -8,7 +8,7 @@ Mahasiswa yang belum mengambil mata kuliah terkait atau baru menyelesaikan prasy
 
 - **Keterbacaan**: istilah yang belum dijelaskan, langkah yang dilewati, simbol tanpa arti, kalimat yang harus dibaca dua kali.
 - **Uji jelaskan kembali**: setelah setiap subbab, tutup bab dan tulis penjelasan sendiri dalam ≤ 5 kalimat sederhana tanpa melihat teks; bandingkan dengan penjelasan sederhana subbab di kerangka (baru dibuka setelah semua subbab dijelaskan). Bagian yang hilang atau keliru adalah celah naskah.
-- **Pertanyaan**: setiap pertanyaan pembuka subbab terjawab; pertanyaan yang wajar muncul di kepala pemula tetapi tidak dijawab.
+- **Pertanyaan**: setiap pertanyaan yang diajukan naskah terjawab; pertanyaan yang wajar muncul di kepala pemula tetapi tidak dijawab.
 - **Istilah dari buku lain** dipakai tanpa glosa (pembaca boleh melompat buku); kotak Ingat yang menumpuk istilah.
 - **Analogi**: membantu atau menyesatkan; batasnya disebut.
 - **Gambar**: dapat dibaca dari catatannya saja; narasi menyebut apa yang dilihat pemula.
@@ -30,7 +30,13 @@ Selain butir "Yang diuji" di atas, buru pola temuan yang paling sering di seri a
 
 ## Format temuan
 
-`**M1. <judul>** (baris N[, PDF hlm. M]).` Kutipan teks. Mengapa pemula tersendat. Usulan kalimat (singkat; boleh menyarankan kotak/catatan agar teks inti tidak membengkak).
+`**M1. <judul>** (baris N[, PDF hlm. M]).` Kutipan teks. Pertanyaan pemula yang tidak terjawab dan mengapa ia tersendat. Teks pengganti siap tempel (singkat; boleh menyarankan kotak/catatan agar teks inti tidak membengkak).
+
+## Telaah dengan pertanyaan
+
+Telaah naskah mengikuti `references/telaah-pertanyaan.md`: satu kalimat inti per subbab, enam jenis pertanyaan, hanya pertanyaan yang tidak terjawab dan dibutuhkan pembaca yang dilaporkan, dan setiap temuan memuat baris, kutipan, pertanyaan pembaca, MAYOR/MINOR, serta teks pengganti siap tempel.
+
+Pertanyaan khas: apa arti kata atau lambang ini? Mengapa kita membutuhkannya sekarang? Dari mana angka ini muncul? Apa yang harus kulakukan setelah tahu ini? Tulis pertanyaan seperti yang muncul di kepala pemula, di titik munculnya, lalu lanjutkan membaca dan catat bila ternyata dijawab kemudian. Uji jelaskan kembali tetap wajib; satu kalimat inti per subbab adalah langkah pertamanya.
 
 ## Kriteria lulus
 

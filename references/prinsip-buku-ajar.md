@@ -33,12 +33,13 @@ Kerangka utama setiap bab: **tujuan terukur → konsep (konkret ke abstrak) → 
 
 Dasar empiris untuk teks tertulis berasal dari penelitian **pertanyaan sisipan** (Rothkopf 1970; Hamaker 1986 [S]) dan interogasi elaboratif/penjelasan diri (Chi dkk. 1989; Dunlosky dkk. 2013: utilitas sedang).
 
-- Ajukan pertanyaan **sebelum** penjelasan ("Jika sampel diperbesar empat kali, seberapa sempit selang ini?"), lalu jawab dengan hitungan.
+- Bila pertanyaan ditulis di prosa, ajukan **sebelum** penjelasan ("Jika sampel diperbesar empat kali, seberapa sempit selang ini?"), lalu jawab dengan hitungan.
 - Pertanyaan berhenti sejenak sesudah contoh terselesaikan; pertanyaan asumsi menjelang diagnostik; pertanyaan implikasi ("bagaimana jika…") dipindah ke latihan dengan kode yang dapat diubah.
-- **1–3 pertanyaan sungguhan per subbab** (pegangan kerja, bukan angka penelitian). Minimal satu berjenis asumsi atau bukti, bukan hanya klarifikasi. Enam jenis: klarifikasi, asumsi, alasan/bukti, sudut pandang, implikasi, pertanyaan tentang pertanyaan.
+- **Paling banyak 3 kalimat tanya per subbab** (pegangan kerja, bukan angka penelitian), dan tidak wajib ada. Yang wajib: subbab menjawab pertanyaan pembaca di kerangka, termasuk pertanyaan asumsi atau bukti, bukan hanya klarifikasi. Enam jenis pertanyaan yang dipakai peninjau: klarifikasi, asumsi, alasan/bukti, sudut pandang, implikasi, batas (`telaah-pertanyaan.md`).
+- **Pembuka subbab tidak harus kalimat tanya** (keputusan penulis 2026-12-16): paling banyak sekitar sepertiga subbab isi, tidak dua berurutan, dan hanya bila pembaca sungguh akan menanyakannya di titik itu.
 - **Setiap pertanyaan dijawab** di teks, catatan, atau kunci. Tanpa pertanyaan retoris beruntun, tanpa pertanyaan menggiring ("Bukankah jelas…?").
 - Nama teknik tidak ditulis di naskah (G-LARANGAN).
-- Pertanyaan ini adalah unsur 1 dan 5 dari **siklus gabungan per subbab** (`SKILL.md`, bagian "Siklus gabungan per subbab"; unsur 2 dan 6 ada di bagian 4). G-PERTANYAAN (WARNING) menandai subbab yang paragraf prosa pertamanya tanpa kalimat tanya.
+- Pertanyaan ini adalah unsur 1 dan 5 dari **siklus gabungan per subbab** (`SKILL.md`, bagian "Siklus gabungan per subbab"; unsur 2 dan 6 ada di bagian 4). G-PERTANYAAN (WARNING) menandai pembuka tanya yang berlebih atau berurutan.
 
 ## 4. Uji penjelasan sederhana (label internal: gaya menjelaskan-ulang/"Feynman")
 
@@ -52,7 +53,7 @@ Sebagai **disiplin penulis** (perancang kerangka, penulis):
 
 Sebagai **uji pembaca** (agen pembaca): baca subbab, tutup, jelaskan ulang dalam ≤ 5 kalimat; bagian yang hilang atau keliru adalah celah naskah. Catat tempat tersendat, jangan membela naskah.
 
-Disiplin penulis (langkah 1) dan uji pembaca ini adalah unsur 2 dan 6 dari **siklus gabungan per subbab**: pertanyaan di kalimat pertama → penjelasan tanpa notasi → intuisi → rumus → angka dari kode dan tafsirannya → pertanyaan asumsi atau "kapan gagal" yang dijawab → uji jelaskan-ulang oleh peran 10–12 (`SKILL.md`).
+Disiplin penulis (langkah 1) dan uji pembaca ini adalah unsur 2 dan 6 dari **siklus gabungan per subbab**: pertanyaan wajar pembaca → penjelasan tanpa notasi → intuisi → rumus → angka dari kode dan tafsirannya → pertanyaan asumsi atau "kapan gagal" yang dijawab → uji jelaskan-ulang oleh peran 10–12 (`SKILL.md`).
 
 ## 5. Beban kognitif dan tampilan
 
@@ -131,8 +132,8 @@ Kolom "Agen" menunjuk pemeriksa utama: K = perancang kerangka, I = reviewer isi,
 | 11 | Teks dan gambar/kode yang saling merujuk berdekatan; label di dalam gambar | E, Pm |
 | 12 | Prosa menafsirkan tabel, tidak menyalinnya | B, E |
 | 13 | Tidak ada materi dekoratif | E |
-| 14 | 1–3 pertanyaan sisipan per subbab, semuanya dijawab | I, Pm |
-| 15 | Ada pertanyaan jenis asumsi atau bukti | I, Ph |
+| 14 | Pertanyaan pembaca setiap subbab terjawab; kalimat tanya di prosa paling banyak 3 per subbab, semuanya dijawab; pembuka tanya tidak berlebih | I, Pm |
+| 15 | Pertanyaan asumsi atau bukti dibahas (dengan atau tanpa kalimat tanya) | I, Ph |
 | 16 | Minimal satu miskonsepsi relevan disebut, disanggah, dijelaskan | I, Ph |
 | 17 | Setiap analogi dipetakan eksplisit dan diberi kalimat batas | I, Ph |
 | 18 | Contoh berkonteks Indonesia, sumber data dan tahun disebut | I |

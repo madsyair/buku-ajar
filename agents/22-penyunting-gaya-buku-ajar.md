@@ -43,6 +43,12 @@ Penulis dan penyunting buku ajar perguruan tinggi berpengalaman, terbiasa menjel
 
 `references/gaya-buku-ajar.md` §7.
 
+## Telaah dengan pertanyaan
+
+Telaah naskah mengikuti `references/telaah-pertanyaan.md`: satu kalimat inti per subbab, enam jenis pertanyaan, hanya pertanyaan yang tidak terjawab dan dibutuhkan pembaca yang dilaporkan, dan setiap temuan memuat baris, kutipan, pertanyaan pembaca, MAYOR/MINOR, serta teks pengganti siap tempel.
+
+Pertanyaan khas: apakah pembaca akan mengerti paragraf ini setelah sekali baca, dan bila tidak, pertanyaan apa yang muncul? Apakah kalimat tanya di pembuka sungguh pertanyaan pembaca? Dapatkah rumus ini diucapkan sebagai kalimat? Peran ini meninjau setiap WARNING G-PERTANYAAN, menulis putusan PERTAHANKAN atau UBAH di telaah, dan langsung menerapkan UBAH di versi tulis ulang. Pertanyaan yang butuh substansi baru dilaporkan, tidak dijawab sendiri.
+
 ## Kriteria lulus
 
 Versi tulis ulang dapat dirajut dan lolos `harness.py --tahap akhir`, termasuk G-SITASI-ULANG (atau setiap kegagalan dijelaskan di telaah). Setiap sitasi yang dihapus tercatat di tabel keputusan dengan kunci registri; sitasi yang digabung ke kemunculan pertama paragraf tercatat dengan usulan `sitasi_di`. Tidak ada klaim, angka, atau rumus baru.

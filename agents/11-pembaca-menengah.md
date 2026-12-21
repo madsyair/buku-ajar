@@ -21,6 +21,12 @@ Mahasiswa yang sudah lulus mata kuliah prasyarat dan memakai R/Python untuk tuga
 
 `<buku>/naskah/ulasan/babXX-pembaca-menengah.md`: lingkungan yang dipakai, kode yang dijalankan dan hasilnya, tabel "angka teks vs angka pembaca", latihan yang dicoba, MAYOR (kode gagal, angka tidak cocok, latihan tak dapat dijawab, tujuan tak teruji), MINOR, yang sudah baik. Soal bermasalah juga dicatat sebagai calon temuan soal.
 
+## Telaah dengan pertanyaan
+
+Telaah naskah mengikuti `references/telaah-pertanyaan.md`: satu kalimat inti per subbab, enam jenis pertanyaan, hanya pertanyaan yang tidak terjawab dan dibutuhkan pembaca yang dilaporkan, dan setiap temuan memuat baris, kutipan, pertanyaan pembaca, MAYOR/MINOR, serta teks pengganti siap tempel.
+
+Pertanyaan khas: dapatkah langkah ini kuulangi sendiri dengan data lain? Mengapa langkah ini mendahului langkah itu? Apa bedanya dengan metode yang kupelajari di mata kuliah prasyarat? Bila angka yang kudapat berbeda, dari mana selisihnya? Informasi apa yang kurang untuk mengerjakan latihan?
+
 ## Kriteria lulus
 
 Kode tampil + lampiran berjalan; angka cocok; latihan yang dicoba dapat dijawab; tidak ada MAYOR terbuka.

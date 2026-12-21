@@ -18,7 +18,7 @@ Skill ini menyarikan proses nyata penulisan seri buku statistika Bayesian (Choir
 
 Label internal skill: gaya **bertanya** ("Sokratik") dan gaya **menjelaskan-ulang** ("Feynman"). **Kedua nama itu (dan "Socrates", "teknik Feynman") tidak pernah muncul di naskah buku**; gerbang G-LARANGAN menolaknya. Brief buku menulis gayanya dengan deskripsi, bukan nama.
 
-1. Alur prosa digerakkan **pertanyaan wajar pembaca** di kalimat pertama subbab; subjudul **bukan** kalimat tanya.
+1. Alur prosa digerakkan **pertanyaan wajar pembaca** yang dijawab subbab. Pertanyaan itu alat berpikir penulis dan peninjau: pembuka subbab **tidak harus** kalimat tanya (paling banyak sekitar sepertiga subbab isi, tidak dua berurutan; keputusan penulis 2026-12-16). Subjudul **bukan** kalimat tanya.
 2. Setiap subbab harus dapat **dijelaskan ulang** pembaca sasaran dalam beberapa kalimat sederhana; penulis menulis penjelasan tanpa notasi sebelum rumus; pembaca uji mengujinya.
 3. **Intuisi → rumus → interpretasi angka** dari kode buku sendiri, dengan satuan dan ketidakpastian. Rumus dan simbol mengikuti `references/rumus-dan-simbol.md`.
 4. Contoh dari **pengetahuan umum dan konteks Indonesia**; analogi dipetakan dan diberi batas.
@@ -33,14 +33,14 @@ Rinci: `references/prinsip-buku-ajar.md` (ringkasan operasional kajian; daftar p
 
 Gaya bertanya dan gaya menjelaskan-ulang bekerja sebagai **satu siklus** di setiap subbab:
 
-1. pertanyaan wajar pembaca di kalimat pertama;
+1. pertanyaan wajar pembaca yang dijawab subbab (tertulis di kerangka; di naskah boleh berupa masalah konkret, pengamatan, pernyataan inti, sambungan, atau kalimat tanya);
 2. penjelasan tanpa notasi;
 3. intuisi → rumus;
 4. angka dari kode buku dan tafsirannya;
 5. pertanyaan asumsi atau "kapan gagal" yang dijawab;
 6. uji jelaskan-ulang oleh pembaca uji (peran 10–12).
 
-Nama teknik tetap label internal dan G-LARANGAN tetap berlaku. Perancang kerangka mencantumkan keenam unsur per subbab (`agents/02-…`), penulis memeriksanya di daftar periksa (`agents/04-…`), dan G-PERTANYAAN (WARNING) menandai subbab yang tidak dibuka pertanyaan (`references/harness-dan-gerbang.md`). Rinci: `references/prinsip-buku-ajar.md` bagian 3–4.
+Nama teknik tetap label internal dan G-LARANGAN tetap berlaku. Perancang kerangka mencantumkan keenam unsur per subbab (`agents/02-…`), penulis memeriksanya di daftar periksa (`agents/04-…`), dan G-PERTANYAAN (WARNING) menandai pembuka tanya yang berlebih atau berurutan (`references/harness-dan-gerbang.md`). Rinci: `references/prinsip-buku-ajar.md` bagian 3–4.
 
 Hemat token (model per peran, gerbang sebelum agen, agen paralel terbatas): `agents/00-orkestrator.md`, bagian "Hemat token".
 
@@ -78,6 +78,8 @@ Setiap peran punya berkas di `agents/` (masukan, keluaran, langkah, daftar perik
 | 25 | Pemeriksa seri (definisi, istilah, notasi, rujuk silang lintas buku) | `agents/25-pemeriksa-seri.md` | `ulasan/babXX-periksa-seri.md` | tidak |
 
 Peninjau (05–12, 16–22, 24, 25, pemeriksa kunci) adalah **subagen baru berkonteks bersih** yang hanya membaca berkas. Peran 23 selalu agen lain dari 22.
+
+**Cara menelaah.** Semua peninjau, juga 03 dalam mode kajian literatur, memakai satu metode dan satu format temuan di `references/telaah-pertanyaan.md`: satu kalimat inti per subbab, enam jenis pertanyaan (klarifikasi, asumsi, alasan sampai dua tingkat "mengapa", sudut pandang, implikasi, batas), hanya pertanyaan yang tidak terjawab dan dibutuhkan pembaca yang dilaporkan, dan setiap temuan memuat baris, kutipan, pertanyaan pembaca, MAYOR/MINOR, serta teks pengganti siap tempel. Pertanyaan khas bidang ada di setiap berkas peran. Tugas dan gerbang peran tetap berlaku.
 
 **Model per peran.** Setiap peran punya model bawaan (opus, sonnet, haiku; fable sedang dievaluasi, belum bawaan), tabelnya di `agents/00-orkestrator.md` (Hemat token). Agar modelnya otomatis, pasang peran sebagai jenis agen Claude Code: `siapkan_proyek.py --pasang-agen` menyalin `claude-agents/buku-ajar-NN-*.md` ke `<proyek>/.claude/agents/` (bawaan: tidak dipasang). Tiap berkas hanya merujuk ke `agents/NN-*.md`; orkestrator boleh menaikkan atau menurunkan satu tingkat.
 

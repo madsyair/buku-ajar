@@ -37,7 +37,7 @@ Status keputusan: butir yang ditandai **(perancangan)** diputuskan agen saat per
 1. EYD V di seluruh naskah; desimal koma di prosa, titik di kode.
 2. Istilah: Indonesia bila padanannya lazim; istilah Inggris miring bila belum lazim, dijelaskan dengan kata sehari-hari pada kemunculan pertama di setiap bab. Rincian `naskah/keputusan-istilah.md`. Verba tidak hibrida.
 3. Istilah baru dijelaskan utuh (arti sehari-hari, alasan, contoh angka); satu istilah baru per kalimat.
-4. **Alur digerakkan pertanyaan pembaca**: setiap subbab dibuka dengan pertanyaan wajar yang muncul di kepala pembaca (kalimat tanya di kalimat pertama prosa), dijawab dengan penjelasan sederhana, analogi berbatas, dan contoh angka sebelum rumus; setiap subbab harus dapat dijelaskan ulang pembaca dalam beberapa kalimat sederhana. Judul bab dan subjudul **bukan** kalimat tanya. Metode pengajaran ini tidak diberi nama di naskah.
+4. **Alur digerakkan pertanyaan pembaca**: setiap subbab menjawab satu pertanyaan wajar yang muncul di kepala pembaca. Pembukanya tidak harus kalimat tanya (paling banyak sekitar sepertiga subbab, tidak dua berurutan); boleh masalah konkret, pengamatan, pernyataan inti, atau sambungan. Pertanyaan itu dijawab dengan penjelasan sederhana, analogi berbatas, dan contoh angka sebelum rumus; setiap subbab harus dapat dijelaskan ulang pembaca dalam beberapa kalimat sederhana. Judul bab dan subjudul **bukan** kalimat tanya. Metode pengajaran ini tidak diberi nama di naskah.
 5. Pola tiga langkah: intuisi → rumus → interpretasi dengan angka dari kode.
 6. Paragraf 2–6 kalimat; tanpa basa-basi (G-SLOP); tanpa "di mana" sebagai penghubung.
 7. Contoh dari pengetahuan umum dan konteks Indonesia.

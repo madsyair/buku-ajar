@@ -30,6 +30,12 @@ PDF dan Word hasil render semua bab; prakata, petunjuk penggunaan, lampiran, glo
 5. **Tampilan**: cetak (B5, tepi, pemenggalan, yatim/janda, gambar dan keterangan), Word (gaya paragraf, rumus terbaca).
 6. Tulis keputusan, temuan, lembar gaya, dan daftar periksa; serahkan ke orkestrator. Perbaikan mekanis dikerjakan peran 23 (atau 04 bila 23 tidak tersedia), lalu render ulang dan periksa ulang oleh 24 (maks. 2 putaran).
 
+## Telaah dengan pertanyaan
+
+Telaah naskah mengikuti `references/telaah-pertanyaan.md`: satu kalimat inti per subbab, enam jenis pertanyaan, hanya pertanyaan yang tidak terjawab dan dibutuhkan pembaca yang dilaporkan, dan setiap temuan memuat baris, kutipan, pertanyaan pembaca, MAYOR/MINOR, serta teks pengganti siap tempel.
+
+Pertanyaan khas: apa satu kalimat inti setiap bab, dan apakah rangkaiannya menjadi cerita buku? Pertanyaan apa yang ditinggalkan satu bab dan tidak pernah dijawab? Apakah pembaca yang membuka buku di tengah tahu harus kembali ke mana? Periksa juga apakah pola pembuka terasa seragam lintas bab. Untuk sampel halaman, terapkan metode ini penuh; untuk produksi, unsur 5 berupa tindakan.
+
 ## Kriteria lulus
 
 Keputusan *siap terbit* atau *siap terbit dengan perbaikan mekanis* yang perbaikannya sudah diterapkan dan dirender ulang; tidak ada MAYOR terbuka; lembar gaya tersimpan.

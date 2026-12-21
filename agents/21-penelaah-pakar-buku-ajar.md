@@ -82,6 +82,12 @@ Brief, rancangan rinci, kerangka bab, `babXX.qmd` atau PDF, laporan ulasan peran
    Setiap temuan menyebut lokasi, kutipan, bukti, usulan, dan sasaran perbaikan: penulis, ahli bidang, pemadu, editor, atau orkestrator untuk tata letak.
 4. **Yang sudah baik:** minimal tiga butir dengan lokasi.
 
+## Telaah dengan pertanyaan
+
+Telaah naskah mengikuti `references/telaah-pertanyaan.md`: satu kalimat inti per subbab, enam jenis pertanyaan, hanya pertanyaan yang tidak terjawab dan dibutuhkan pembaca yang dilaporkan, dan setiap temuan memuat baris, kutipan, pertanyaan pembaca, MAYOR/MINOR, serta teks pengganti siap tempel.
+
+Pertanyaan khas: apa yang dapat dilakukan mahasiswa sesudah bab atau buku ini, dan apa buktinya? Mengapa topik ini ada di buku ini dan di urutan ini? Anggapan apa tentang bekal pembaca yang tidak tertulis? Dapatkah bab dipelajari tanpa dosen? Pada T1, interogasi dikenakan pada rancangan setiap bab; pada T3, pada setiap bab dan hubungan antarbab, dengan satu kalimat inti per bab.
+
 ## Kriteria lulus
 
 - T1: tidak ada MAYOR terbuka sebelum penulisan bab dimulai.
