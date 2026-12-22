@@ -146,6 +146,10 @@ KONFIG_BAWAAN = {
     # dihitung; bagian terbesar subbab isi yang boleh dibuka kalimat tanya
     "pertanyaan_kecuali": ["Ringkasan", "Rangkuman", "Latihan", "Contoh utama", "Bacaan lanjut"],
     "pembuka_tanya_maks": 1 / 3,
+    # G-PISAH-AGEN: peran penelaah yang wajib tercatat di naskah/penugasan.json pada --tahap
+    # akhir; peran_wajib_rumus hanya bila bab memuat rumus tampilan
+    "peran_wajib": ["05", "10", "21", "26"],
+    "peran_wajib_rumus": ["06"],
     # Istilah yang sudah diputuskan penulis: pola regex -> saran (dan tanggal keputusan)
     "istilah_terlarang": [],
     # G-RUJUKAN-SERI: buku-buku dalam satu seri, {"buku": {"N": {"folder", "judul",
@@ -1888,6 +1892,78 @@ def gerbang_sitasi_ulang(qmd, ketat=False):
     return pesan
 
 
+TUGAS_PEMBUAT = {"siapkan", "tulis", "perbaiki"}
+# Peran yang selalu menelaah dan yang selalu membuat; peran lain (03, 07, 15) bergantung modenya
+PERAN_PENELAAH = {"05", "06", "08", "09", "10", "11", "12", "16", "17", "18", "19", "20", "21",
+                  "22", "24", "25", "26", "kunci"}
+PERAN_PEMBUAT = {"01", "02", "04", "04a", "04b", "13", "14", "23"}
+
+
+def masalah_pisah_agen(buku, bab, teks, lengkap=False):
+    """Penelaah bab harus agen lain dari yang menyiapkan, menulis, atau memperbaikinya.
+
+    Sumbernya naskah/penugasan.json yang ditulis orkestrator: {"bab01": [{"peran", "tugas",
+    "agen", "laporan"}], "_buku": [...]}; entri "_buku" berlaku untuk semua bab. lengkap=True
+    (--tahap akhir) juga menuntut catatan penulis, peran wajib, dan berkas laporannya."""
+    berkas = Path(buku) / "naskah" / "penugasan.json"
+    if not berkas.exists():
+        return ["naskah/penugasan.json tidak ada; orkestrator mencatat agen setiap peran di sana"] if lengkap else []
+    try:
+        data = json.loads(berkas.read_text(encoding="utf-8"))
+        entri_bab = data.get(bab, [])
+        entri = data.get("_buku", []) + entri_bab
+        if not all(isinstance(e, dict) for e in entri):
+            raise ValueError("setiap entri harus berupa objek")
+    except (ValueError, AttributeError, TypeError) as e:
+        return [f"naskah/penugasan.json tidak sah: {e}"]
+    masalah, pembuat, penelaah = [], {}, {}
+    for e in entri:
+        peran, tugas, agen = (str(e.get(k) or "").strip() for k in ("peran", "tugas", "agen"))
+        if not peran or not agen or tugas not in TUGAS_PEMBUAT | {"telaah"}:
+            masalah.append(f"entri tidak lengkap (peran {peran or '?'}, tugas {tugas or '?'}, agen {agen or '?'}); "
+                           "tugas: siapkan, tulis, perbaiki, atau telaah")
+            continue
+        if (peran in PERAN_PENELAAH and tugas != "telaah") or (peran in PERAN_PEMBUAT and tugas == "telaah"):
+            masalah.append(f"peran {peran} tidak boleh bertugas '{tugas}'")
+        (penelaah if tugas == "telaah" else pembuat).setdefault(agen, set()).add(f"{peran} {tugas}")
+    for agen in sorted(set(pembuat) & set(penelaah)):
+        masalah.append(f"agen {agen} membuat ({', '.join(sorted(pembuat[agen]))}) sekaligus menelaah "
+                       f"({', '.join(sorted(penelaah[agen]))}); jalankan ulang telaahnya dengan agen lain")
+    if not lengkap:
+        return masalah
+    if not any(e.get("tugas") == "tulis" for e in entri_bab):
+        masalah.append(f"{bab}: agen penulis belum tercatat")
+    telaah = [e for e in entri_bab if e.get("tugas") == "telaah"]
+    if Path(buku).name.startswith("kunci"):
+        wajib = ["kunci"]
+    else:
+        wajib = list(KONFIG["peran_wajib"])
+        if re.search(r"^\s*\$\$|\\begin\{(?:align|equation|gather)", teks, re.M):
+            wajib += KONFIG["peran_wajib_rumus"]
+    ada = {str(e.get("peran")) for e in telaah}
+    masalah += [f"{bab}: telaah peran {w} belum tercatat" for w in wajib if w not in ada]
+    for e in telaah:
+        laporan = str(e.get("laporan") or "")
+        if not laporan or not (Path(buku) / laporan).is_file():
+            masalah.append(f"{bab}: laporan peran {e.get('peran')} tidak ditemukan ({laporan or 'kolom laporan kosong'})")
+    return masalah
+
+
+def gerbang_pisah_agen(qmd, buku, bab, akhir=False):
+    """G-PISAH-AGEN: WARNING pada tahap draf, GAGAL pada --tahap akhir."""
+    if not re.match(r"(kunci-)?bab", Path(qmd).stem):
+        return []
+    pesan = masalah_pisah_agen(buku, bab, Path(qmd).read_text(encoding="utf-8"), lengkap=akhir)
+    if akhir:
+        catat("G-PISAH-AGEN", not pesan, "\n".join(pesan))
+        return []
+    if pesan:
+        print(f"[PERINGATAN] G-PISAH-AGEN: {len(pesan)} masalah pemisahan pembuat dan penelaah")
+        for p in pesan:
+            print("    " + p)
+    return pesan
+
+
 def gerbang_struktur(qmd, buku):
     """Pengantar menarik, subbab ringkas, rangkuman di akhir bab (keputusan penulis 2026-11-10)."""
     if any(Path(buku).name.startswith(a) for a in KONFIG["struktur_abaikan_buku"]):
@@ -2318,7 +2394,7 @@ def main():
     ap.add_argument("--bab")
     ap.add_argument("--render", action="store_true")
     ap.add_argument("--tahap", choices=["draf", "akhir"], default="draf",
-                    help="akhir: sesudah tahap gaya (peran 22–23), tambah G-GAYA-AJAR; G-SITASI-ULANG menjadi GAGAL")
+                    help="akhir: sesudah tahap gaya (peran 22–23), tambah G-GAYA-AJAR; G-SITASI-ULANG dan G-PISAH-AGEN menjadi GAGAL")
     ap.add_argument("--tag-pdf", metavar="PDF",
                     help="hanya jalankan G-TAG pada PDF ini (uji fikstur, PDF hasil render)")
     ap.add_argument("--huruf-pdf", metavar="PDF", nargs="+",
@@ -2389,6 +2465,7 @@ def main():
     w_sitasi_ulang = gerbang_sitasi_ulang(qmd, ketat=a.tahap == "akhir")
     if a.tahap == "akhir":
         w_sitasi_ulang = []  # tercatat sebagai gerbang (GAGAL/LULUS)
+    w_pisah = gerbang_pisah_agen(qmd, buku, a.bab, akhir=a.tahap == "akhir")
     if a.tahap == "akhir":
         gerbang_gaya_ajar(qmd)
     m_eq = cek_persamaan(qmd)
@@ -2430,6 +2507,9 @@ def main():
     if w_sitasi_ulang:
         baris += ["", "## WARNING G-SITASI-ULANG (GAGAL pada --tahap akhir)", ""]
         baris += [f"- {t}" for t in w_sitasi_ulang]
+    if w_pisah:
+        baris += ["", "## WARNING G-PISAH-AGEN (GAGAL pada --tahap akhir)", ""]
+        baris += [f"- {t}" for t in w_pisah]
     laporan.parent.mkdir(parents=True, exist_ok=True)
     laporan.write_text("\n".join(baris) + "\n", encoding="utf-8")
     print(f"\nStatus: {'LULUS' if lulus else 'GAGAL'} — laporan: {laporan}")

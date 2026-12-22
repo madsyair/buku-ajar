@@ -13,7 +13,7 @@ Membuat (tanpa menimpa berkas yang sudah ada, kecuali --timpa):
   <proyek>/KEPUTUSAN-RANCANGAN.md, REVISI.md, .gitignore
   <proyek>/<buku>/        _quarto.yml, pustaka.bib, index.qmd, references.qmd,
                           naskah/{00-brief.md, 01-rancangan-rinci.md, keputusan-istilah.md,
-                          STATUS.md, 03-kerangka/, ulasan/}
+                          STATUS.md, penugasan.json, 03-kerangka/, ulasan/}
   <proyek>/lampiran-kode/<buku>/
   <proyek>/.claude/agents/  (hanya dengan --pasang-agen) buku-ajar-NN-*.md: peran skill sebagai
                           jenis agen Claude Code dengan model bawaan per peran (claude-agents/)
@@ -166,6 +166,7 @@ def main():
     salin(ASET / "templat-brief.md", N / "00-brief.md", False)
     salin(ASET / "templat-rancangan-rinci.md", N / "01-rancangan-rinci.md", False)
     salin(ASET / "templat-STATUS.md", N / "STATUS.md", False)
+    tulis(N / "penugasan.json", "{}\n", False)
     tulis(N / "keputusan-istilah.md", "# Keputusan istilah\n\nLihat skill buku-ajar "
           "references/istilah-statistika.md (format tabel dan keputusan bawaan).\n\n"
           "| Istilah Inggris | Bentuk di buku | Keputusan | Alasan | Bab |\n"

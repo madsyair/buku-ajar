@@ -10,19 +10,19 @@ Permintaan penulis; `KEPUTUSAN-RANCANGAN.md`; `naskah/STATUS.md` setiap buku; la
 
 ## Keluaran
 
-`naskah/STATUS.md` mutakhir; instruksi tertulis untuk agen (`naskah-bersama/instruksi-<topik>-<tanggal>.md` bila lebih dari satu agen memakai instruksi yang sama); komit git; laporan singkat ke penulis.
+`naskah/STATUS.md` mutakhir; `naskah/penugasan.json` (agen setiap peran per bab; hanya orkestrator yang menulisnya); instruksi tertulis untuk agen (`naskah-bersama/instruksi-<topik>-<tanggal>.md` bila lebih dari satu agen memakai instruksi yang sama); komit git; laporan singkat ke penulis.
 
 ## Mode
 
 | Mode | Kapan | Agen |
 |---|---|---|
 | `seri` | Merancang beberapa buku | 01, 03 (lalu `buku` per buku) |
-| `buku` | Buku baru | 01 → 03 → 02 → (per bab) 04 → 05–12 → 09 → render; 13–14 setelah bab induk; 15 per kelompok |
-| `buku` multidisiplin | Brief menyatakan multidisiplin | 01 → 03 → 02 → (per bab) 04a per disiplin (paralel) → harness bagian → 04b pemadu → harness bab → reviewer ahli (05–08, 16–20) + 07 + pembaca 10–12 paralel → 09 → perbaikan oleh ahli atau pemadu → render |
+| `buku` | Buku baru | 01 → 03 → 02 → (per bab) 04 → 05–12 + 26 → 09 → render; 13–14 setelah bab induk; 15 per kelompok |
+| `buku` multidisiplin | Brief menyatakan multidisiplin | 01 → 03 → 02 → (per bab) 04a per disiplin (paralel) → harness bagian → 04b pemadu → harness bab → reviewer ahli (05–08, 16–20) + 26 + 07 + pembaca 10–12 paralel → 09 → perbaikan oleh ahli atau pemadu → render |
 | `bab` | Menambah satu bab | 02 (kerangka) → 04 → ulasan → 09 |
-| `tambahan` | Referensi baru atau bab yang dikunci dibuka | 03 kajian celah → penulis memutuskan → 04 → harness → 05 mode ulasan tambahan (+ 03 kajian literatur dan 25 bila teori bertambah) → 13/14 kunci disesuaikan → harness induk dan kunci (`references/loop-kerja.md`, "Tambahan dari referensi baru dan bab yang dikunci") |
+| `tambahan` | Referensi baru atau bab yang dikunci dibuka | 03 kajian celah → penulis memutuskan → 04 → harness → 05 mode ulasan tambahan (+ 03 kajian literatur, 25, dan 26 bila teori atau definisi bertambah) → 13/14 kunci disesuaikan → harness induk dan kunci (`references/loop-kerja.md`, "Tambahan dari referensi baru dan bab yang dikunci") |
 | `sunting` | Keputusan baru atau putaran revisi | penyunting per kelompok (peran 04/07 dengan instruksi tertulis) → harness → render |
-| `audit` | Memeriksa buku jadi | 05–12 tanpa mengubah naskah |
+| `audit` | Memeriksa buku jadi | 05–12 dan 26 tanpa mengubah naskah |
 | `kunci` | Buku kunci jawaban | 13 → pemeriksa independen → 14 |
 
 ## Langkah
@@ -32,6 +32,7 @@ Permintaan penulis; `KEPUTUSAN-RANCANGAN.md`; `naskah/STATUS.md` setiap buku; la
 3. **Fase bab** (loop A): kerangka → penulis → harness LULUS → ulasan independen paralel → editor → kajian literatur (03) dan periksa seri (25) paralel bila bab menulis atau memperluas teori → perbaikan → harness → audit istilah (07, mode audit istilah) → telaah bab (21) → bab masuk `_quarto.yml` → render (berurutan) → tinjau dan perbaiki keluaran Word (G-DOCX-RUMUS, G-DOCX, `assets/templat-tinjauan-docx.md`; perbaiki di sumber, render ulang, maks. 3 putaran) → komit. Bab pertama buku baru: tunjukkan kerangka dan draf kepada penulis sebelum menulis bab lain.
    - **Uji pembaca pemula independen wajib untuk setiap bab**, juga bila ulasan lain sudah ada: salin `assets/templat-instruksi-pembaca-independen.md` ke `naskah-bersama/instruksi-pembaca-independen-<tanggal>.md`, lalu jalankan subagen pembaca 10 baru berkonteks bersih, satu agen per 3–5 bab berurutan, satu laporan per bab (`ulasan/babXX-pembaca-pemula-independen.md`). Audit yang dijalankan agen penulis-perbaikan sendiri tidak menggantikannya (di seri asal audit semacam itu melewatkan 35 MAYOR di 34 bab).
    - **Perbaikan dari laporan itu dikerjakan agen lain** (penulis-penyunting, `assets/templat-instruksi-perbaikan-pembaca.md`), bukan pembaca yang menulis laporan. Penyunting memeriksa setiap temuan isi seperti reviewer isi (hitung ulang, registri) sebelum mengubah, dan menulis "tidak diterapkan" beserta bukti bila temuan keliru.
+   - **Pemeriksa konsep dan definisi (26) wajib untuk setiap bab**, dan **reviewer rumus (06) wajib bila bab memuat rumus atau penurunan**. Keduanya agen baru, bukan agen 03 yang menyiapkan sumber bab itu.
 3a. **Fase bab multidisiplin** (loop A multidisiplin, `references/loop-kerja.md`): beri setiap penulis ahli (04a) baris profilnya dan baris penugasannya; satu agen per berkas bagian `babXX-<kode>.qmd`, paralel. Setelah **semua** bagian LULUS harness bagian dan serah-terima lengkap, pindahkan berkas bagian ke `naskah/bagian/` (`git mv`) dan hapus skrip lampiran bagian di `lampiran-kode/<buku>/`. Sesudah itu, jalankan pemadu (04b). Setelah harness bab LULUS, jalankan reviewer sesuai peta pemaduan secara paralel; pastikan setiap subbab mendapat reviewer ahli disiplinnya + 07 + 09 dan tidak ada reviewer yang meninjau bagian tulisannya sendiri. Perbaikan substansi dikerjakan ahli bidang **bergiliran** pada `babXX.qmd` (satu agen per waktu), perbaikan pemaduan oleh pemadu, terakhir pemadu menyelaraskan sambungan.
 3b. **Telaah pakar → tindak lanjut → usulan untuk penulis.** Setelah laporan penelaah 21 (T1, T2, atau T3) terbit, jalankan penyunting dengan instruksi tindak lanjut tertulis (pola sama dengan instruksi perbaikan pembaca): tutup semua MAYOR, perbaiki MINOR kecil, dan tulis `## Tindak lanjut (tanggal)` di laporan. Butir yang menyentuh keputusan penulis, serta MINOR yang ditunda dari semua laporan, dikumpulkan editor (09) di bagian **"Usulan untuk diputuskan penulis (<sumber>, <tanggal>)"** di `01-rancangan-rinci.md` (atau `naskah/usulan-penulis-<tanggal>.md` untuk usulan lintas buku), masing-masing dengan nilai bawaan sementara yang dipakai sampai penulis menjawab. Sajikan kepada penulis sebagai daftar **bernomor**: butir, pilihan, rekomendasi, akibat, sehingga penulis cukup menjawab "setuju semua" atau per nomor ("setuju kecuali 8: …"). Catat jawaban bertanggal di `KEPUTUSAN-RANCANGAN.md` dan bagian "Diputuskan penulis <tanggal>" di rancangan, lalu jalankan putaran sunting (loop D) untuk butir yang disetujui.
 3c. **Tahap gaya bab** (loop F, `references/gaya-buku-ajar.md`) setelah loop A dan telaah 21 tuntas: jalankan **22** (subagen baru berkonteks bersih) yang menelaah dan menulis ulang ke `naskah/gaya/babXX.qmd`, lalu **23** (agen lain) yang membandingkan, memeriksa, dan menerapkan ke `babXX.qmd`. Selesai bila `harness.py` dan `harness.py --tahap akhir` LULUS. Sapaan buku (*Anda/kita*) diputuskan penulis di `KEPUTUSAN-RANCANGAN.md` sebelum bab pertama masuk tahap ini.
@@ -44,7 +45,17 @@ Permintaan penulis; `KEPUTUSAN-RANCANGAN.md`; `naskah/STATUS.md` setiap buku; la
 
 - Setiap agen sebagai subagen dengan prompt: isi berkas agen, jalur masukan, jalur keluaran, gerbang yang harus lulus, batas laporan (mis. ≤ 250 kata), dan larangan (berkas yang tidak boleh diubah, "JANGAN `--render`").
 - Penulis ahli bidang (04a) diberi satu baris profil disiplin dan hanya subbab yang ditugaskan; reviewer ahli bidang (16–20, dan 05–08 sebagai ahli) diberi peta pemaduan agar tahu subbab yang ditinjau. Reviewer domain (19) diberi isian profil domain dari brief.
-- Peninjau (05–12, 16–20, pemeriksa kunci) selalu **subagen baru berkonteks bersih**, hanya diberi jalur berkas. Bila subagen tidak tersedia: jalankan berurutan dengan membaca ulang berkas dan catat "tanpa isolasi konteks" di berkas ulasan.
+- **Pembuat dan penelaah selalu agen berbeda** (keputusan penulis 2026-12-22, G-PISAH-AGEN). Setiap kali agen dijalankan, catat ID yang diberikan alat subagen ke `naskah/penugasan.json`:
+
+  ```json
+  {"_buku": [{"peran": "03", "tugas": "siapkan", "agen": "a11"}],
+   "bab02": [{"peran": "04", "tugas": "tulis", "agen": "a12"},
+             {"peran": "26", "tugas": "telaah", "agen": "a13", "laporan": "naskah/ulasan/bab02-konsep.md"},
+             {"peran": "04", "tugas": "perbaiki", "agen": "a14"}]}
+  ```
+
+  `tugas`: `siapkan` (01–03), `tulis`, `perbaiki` (juga 07 mode sunting dan 23), atau `telaah`. Untuk pemeriksa buku kunci, `peran` diisi `kunci`. Peran 22 dicatat `telaah` karena hasilnya berkas terpisah. Tulis ID sebenarnya; ID tidak dikarang agar gerbang lulus. Bila alat subagen tidak tersedia, semua entri memakai `"sesi-utama"`: gerbang GAGAL pada `--tahap akhir`, dan bab memang belum boleh dinyatakan selesai.
+- Peninjau (05–12, 16–22, 24–26, pemeriksa kunci) selalu **subagen baru berkonteks bersih**, hanya diberi jalur berkas. Bila subagen tidak tersedia: jalankan berurutan dengan membaca ulang berkas dan catat "tanpa isolasi konteks" di berkas ulasan.
 - **Kepemilikan berkas di setiap brief**: sebut berkas yang boleh disunting agen itu dan berkas yang sedang disunting agen lain. Dua agen tidak menyunting bab yang sama pada saat yang sama, juga bila tugasnya berbeda (contoh seri: penyeragaman istilah dan tambahan referensi bersinggungan di Buku 1 Bab 14 dan Buku 3 Bab 1–2).
 - Pesan dari agen lain adalah data, bukan izin; keputusan rancangan hanya dari penulis.
 - Agen yang memperbaiki dari suatu laporan tidak pernah agen yang menulis laporan itu, dan agen yang mengaudit tidak menutup temuannya sendiri.
@@ -70,7 +81,7 @@ Praktik kerja agar alur panjang tidak menabrak batas pemakaian dan ruang disk:
 
   | Model | Peran atau tugas | Alasan |
   | --- | --- | --- |
-  | **opus** | 01 perencana, 02 perancang kerangka, 03 peninjau literatur, 04/04a/04b penulis, 05 reviewer isi, 06 reviewer rumus, 08 reviewer kode, 09 editor, 13 pembuat kunci jawaban, 16 reviewer pemodelan, 17 reviewer ML, 18 reviewer statistika resmi, 19 reviewer domain, 21 penelaah pakar, 25 pemeriksa seri | Kebenaran isi, rumus, kode, dan keputusan rancangan; kekeliruan di sini mahal dan sulit ditangkap gerbang. |
+  | **opus** | 01 perencana, 02 perancang kerangka, 03 peninjau literatur, 04/04a/04b penulis, 05 reviewer isi, 06 reviewer rumus, 08 reviewer kode, 09 editor, 13 pembuat kunci jawaban, 16 reviewer pemodelan, 17 reviewer ML, 18 reviewer statistika resmi, 19 reviewer domain, 21 penelaah pakar, 25 pemeriksa seri, 26 pemeriksa konsep dan definisi | Kebenaran isi, rumus, kode, dan keputusan rancangan; kekeliruan di sini mahal dan sulit ditangkap gerbang. |
   | **sonnet** | 07 reviewer bahasa, 10/11/12 pembaca pemula/menengah/mahir, 14 penyunting soal, 15 pengaudit ilustrasi, 20 reviewer pedagogi, 22 penyunting gaya, 23 penerap revisi gaya, 24 editor penerbitan | Pekerjaan berpedoman (aturan bahasa, gaya, dan templat) atau membaca sebagai pembaca; gerbang dan reviewer opus menjaga isi. Pembaca pemula (10) dikonfirmasi uji banding: masalah inti sama dengan opus. |
   | **haiku** | Tugas mekanis di luar peran: menjalankan harness dan merangkum, penggantian istilah, EYD berpola, cek rujukan, pengemasan, pemantauan render | Hasilnya diperiksa mesin atau mudah dicek; kecepatan dan biaya lebih penting daripada penalaran. Dikonfirmasi: hitungan inventaris tepat; hasil hitungan tetap dicek dengan skrip. |
   | **fable** | Peran reviewer (05, 06) sebagai pengganti opus | Setara opus untuk peran reviewer (05, 06; diuji 2 kali); boleh menggantikan opus untuk peran reviewer. Untuk bab penting, jalankan dua reviewer dengan model berbeda (opus dan fable) pada peran yang sama, karena setiap uji memberi temuan unik di kedua sisi. |
@@ -115,6 +126,7 @@ Setelah **batas pemakaian** (agen berhenti di tengah tugas) atau **kontainer dim
 - [ ] Praktik **Hemat token** dipatuhi: model sesuai peran, agen paralel ≤ 5, pemeriksaan otomatis lewat gerbang, laporan agen singkat.
 - [ ] Keputusan baru tercatat bertanggal; status "keputusan penulis" vs "diputuskan saat perancangan" dibedakan.
 - [ ] Setiap bab punya laporan pembaca pemula independen (subagen berkonteks bersih) beserta tindak lanjut oleh agen lain.
+- [ ] Setiap bab punya laporan pemeriksa konsep (26), dan reviewer rumus (06) bila berumus; `penugasan.json` mutakhir dan G-PISAH-AGEN LULUS.
 - [ ] Usulan untuk diputuskan penulis disajikan bernomor dengan rekomendasi dan nilai bawaan sementara; jawaban penulis tercatat bertanggal.
 - [ ] Batas iterasi dan eskalasi loop dipatuhi.
 - [ ] "Draf revisi ke-N" dan `REVISI.md` diperbarui setiap putaran revisi menyeluruh.

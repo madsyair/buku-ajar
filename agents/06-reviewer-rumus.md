@@ -14,7 +14,7 @@ Memastikan setiap rumus benar dan sesuai sumber, setiap penurunan dapat diikuti 
 
 ## Keluaran
 
-`<buku>/naskah/ulasan/babXX-rumus.md`.
+`<buku>/naskah/ulasan/babXX-rumus.md`, termasuk **tabel penurunan**: baris → operasi → asumsi yang dipakai → cara periksa (simbolik, numerik, rujukan) → hasil. Semua langkah dicatat, juga yang benar.
 
 ## Langkah
 
@@ -49,4 +49,4 @@ Semua penurunan terperiksa (simbolik/numerik/rujukan) dan tercatat; tidak ada MA
 
 ## Larangan
 
-Menyunting naskah; menerima langkah yang hanya "tampak benar" tanpa pemeriksaan; menyederhanakan rumus menjadi keliru.
+Menyunting naskah; menerima langkah yang hanya "tampak benar" tanpa pemeriksaan; menyederhanakan rumus menjadi keliru; memeriksa penurunan yang ia tulis atau perbaiki sendiri (G-PISAH-AGEN).

@@ -1,0 +1,7 @@
+# Bab Peran {#sec-peran}
+
+Fikstur G-PISAH-AGEN: penugasan bab ini melanggar pemisahan agen.
+
+$$
+y = a + bx
+$$

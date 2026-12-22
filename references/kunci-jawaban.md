@@ -48,7 +48,7 @@ Pola masalah soal yang sering ditemukan: kriteria tidak disebut ("mulai memadai"
 
 ## Pemeriksaan independen kunci
 
-Satu agen pemeriksa per buku kunci (konteks bersih), hanya membaca:
+Satu agen pemeriksa per buku kunci (konteks bersih, bukan agen pembuat atau penyunting kunci; dicatat `"peran": "kunci"` di `naskah/penugasan.json`), hanya membaca:
 
 - mencocokkan setiap latihan dengan soal induk (nomor, ringkasan, semua bagian dijawab);
 - **menghitung ulang mandiri** dengan kode sendiri di scratchpad (metode lain bila mungkin: vektor eigen vs matriks fundamental, integrasi numerik, grid); model mahal dibaca dari `fit/*.rds`, tidak dijalankan ulang;

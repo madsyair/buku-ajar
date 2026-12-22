@@ -1,10 +1,11 @@
 # Ulasan <peran> — Bab N "<judul bab>" (<tanggal>)
 
-Peran: <reviewer isi | rumus (ahli matematika) | bahasa | kode | ahli pemodelan statistik | ahli *machine learning* | ahli statistika resmi | ahli domain <bidang> | ahli pedagogi | pembaca pemula | menengah | mahir | editor>, konteks bersih, hanya membaca.
+Peran: <reviewer isi | rumus (ahli matematika) | konsep dan definisi | bahasa | kode | ahli pemodelan statistik | ahli *machine learning* | ahli statistika resmi | ahli domain <bidang> | ahli pedagogi | pembaca pemula | menengah | mahir | editor>, konteks bersih, hanya membaca.
 Bagian yang ditinjau (buku multidisiplin, dari peta pemaduan): <subbab dan disiplinnya>; peninjau bukan penulis bagian itu.
 Profil (khusus pembaca): <…>.
 Yang dibaca: `babNN.qmd` (<n> baris), `build/babNN.knit.md`, <parquet/fit/sumber>, PDF `_book/<…>.pdf` hlm. cetak <a–b> (<n> halaman; anggaran <m>).
 Yang tidak dijalankan: harness dan render (peninjau tidak menjalankannya); hitung ulang di `<scratchpad>/periksa-<buku>-NN/`.
+Agen: <ID dari orkestrator, sama dengan `naskah/penugasan.json`>; bukan penyiap sumber, penulis, atau penyunting bab ini.
 Isolasi: <subagen baru | tanpa isolasi konteks (dibaca ulang dari berkas)>.
 
 Kesan umum (2–3 kalimat).
@@ -24,6 +25,18 @@ ditambah kesalahan yang terbukti (rumus, angka, kode, kaidah). -->
 | … | … |
 
 Temuan: **<n> MAYOR**, **<m> MINOR**.
+
+## Tabel penurunan (reviewer rumus)
+
+| Baris | Operasi | Asumsi | Cara periksa | Hasil |
+| --- | --- | --- | --- | --- |
+| … | … | … | <simbolik, numerik, rujukan> | … |
+
+## Tabel konsep (pemeriksa konsep dan definisi)
+
+| Konsep (baris) | Definisi di bab | Definisi sumber (kutipan, kunci, halaman) | Unsur yang berbeda | Status |
+| --- | --- | --- | --- | --- |
+| … | … | … | … | … |
 
 ## MAYOR
 

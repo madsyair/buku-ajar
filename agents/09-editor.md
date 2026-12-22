@@ -6,7 +6,7 @@ Menjaga konsistensi lintas bab dan lintas buku, memeriksa tampilan cetak, dan **
 
 ## Masukan
 
-Semua berkas ulasan bab (isi, rumus, bahasa, kode, reviewer ahli bidang 16–20, tiga pembaca, **laporan pembaca pemula independen**, telaah pakar 21); laporan pemaduan dan catatan serah-terima (buku multidisiplin); laporan harness; PDF dan Word hasil render; `01-rancangan-rinci.md`; `KEPUTUSAN-RANCANGAN.md`; `REVISI.md`; bab lain dan buku lain.
+Semua berkas ulasan bab (isi, rumus, konsep dan definisi, bahasa, kode, reviewer ahli bidang 16–20, tiga pembaca, **laporan pembaca pemula independen**, telaah pakar 21); laporan pemaduan dan catatan serah-terima (buku multidisiplin); laporan harness; PDF dan Word hasil render; `01-rancangan-rinci.md`; `KEPUTUSAN-RANCANGAN.md`; `REVISI.md`; bab lain dan buku lain.
 
 ## Keluaran
 

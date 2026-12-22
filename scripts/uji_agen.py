@@ -5,7 +5,9 @@ Memeriksa: setiap berkas punya frontmatter sah (name, description, model dengan
 nilai opus/sonnet/haiku/fable, tools bila ada), name = nama berkas, isi merujuk
 ke agents/NN-*.md yang ada, dan setiap peran di agents/ (kecuali 00-orkestrator,
 yang adalah sesi utama) punya tepat satu pasangan. Di skill, setiap peran penelaah
-(PENELAAH) dan pasangannya juga harus merujuk ke references/telaah-pertanyaan.md.
+(PENELAAH) dan pasangannya juga harus merujuk ke references/telaah-pertanyaan.md, dan
+peran yang judulnya memuat "hanya membaca" harus terdaftar di PENELAAH serta pasangannya
+tidak boleh punya alat penyunting (Edit).
 Pemakaian:
   python3 scripts/uji_agen.py                 # di skill: folder claude-agents/
   python3 harness/uji_agen.py                 # di proyek: .claude/agents/buku-ajar-*.md
@@ -21,7 +23,7 @@ from pathlib import Path
 MODEL = {"opus", "sonnet", "haiku", "fable"}
 RUJUKAN_TELAAH = "references/telaah-pertanyaan.md"
 PENELAAH = {"03", "05", "06", "07", "08", "09", "10", "11", "12", "15", "16", "17", "18", "19",
-            "20", "21", "22", "24", "25"}
+            "20", "21", "22", "24", "25", "26"}
 
 
 def frontmatter(teks):
@@ -83,6 +85,16 @@ def uji_telaah(skill):
             for b in sorted(skill.glob(pola)):
                 if RUJUKAN_TELAAH not in b.read_text(encoding="utf-8"):
                     salah.append(f"{pola.split('/')[0]}/{b.name}: tidak merujuk ke {RUJUKAN_TELAAH}")
+    for p in sorted((skill / "agents").glob("[0-9]*.md")):
+        if "hanya membaca" not in p.read_text(encoding="utf-8").split("\n", 1)[0]:
+            continue
+        if p.stem.split("-")[0] not in PENELAAH:
+            salah.append(f"agents/{p.name}: hanya membaca, tetapi tidak terdaftar di PENELAAH")
+        pasangan = skill / "claude-agents" / f"buku-ajar-{p.name}"
+        fm = frontmatter(pasangan.read_text(encoding="utf-8")) if pasangan.exists() else None
+        alat = {a.strip() for a in (fm or {}).get("tools", "").split(",") if a.strip()}
+        if fm is not None and (not alat or alat & {"Edit", "MultiEdit", "NotebookEdit", "*"}):
+            salah.append(f"claude-agents/{pasangan.name}: penelaah harus punya daftar tools tanpa Edit")
     return salah
 
 
