@@ -20,7 +20,8 @@ Memastikan setiap rumus benar dan sesuai sumber, setiap penurunan dapat diikuti 
 
 1. Daftar setiap rumus bernomor dan kotak Penurunan.
 2. **Langkah demi langkah**: setiap baris satu operasi dengan alasan; tidak ada "jelas", "mudah dilihat", "dapat ditunjukkan" yang menutupi langkah; asumsi disebut sebelum dipakai.
-3. **Periksa**: simbolik (SymPy; bila skill buku-praktikum terpasang, `scripts/cek_turunan.py` dengan berkas turunan di scratchpad) dan numerik (simulasi bertitik acak tetap, integral numerik, perhitungan eksak); catat cara dan hasil.
+3. **Turunkan ulang sendiri dulu.** Untuk setiap rumus yang diturunkan, tulis asumsi dan titik awalnya, lalu turunkan sampai hasil akhir **sebelum** membaca langkah naskah. Baru bandingkan. Naskah boleh memakai jalan lain yang sah; yang harus sama adalah asumsi dan hasilnya. Untuk setiap perpindahan baris naskah, sebut aturan yang dipakai dan syaratnya (kebebasan, keterdiferensialan, penyebut tidak nol, pertukaran limit, turunan, atau integral).
+3a. **Periksa**: simbolik (SymPy lewat `python3 harness/cek_turunan.py <berkas>`; format berkas ada di awal skrip; simpan penurunan sendiri dan versi naskah di `naskah/ulasan/turunan/babXX-<nama>.txt`), kasus khusus atau kasus batas, dan numerik (simulasi bertitik acak tetap, integral numerik, perhitungan eksak); catat cara dan hasil.
 4. **Kecocokan dengan sumber**: bentuk rumus, definisi simbol, parameterisasi (mis. Beta rata-rata/presisi, normal dengan SD vs ragam, laju vs skala).
 5. **Notasi**: konsisten di bab dan seri; pemisah parameter titik koma bila ada desimal ($\mathrm{N}(0;\ 0{,}5)$); "persamaan" huruf kecil; desimal koma; simbol dijelaskan saat pertama muncul.
 6. **Penjelasan sederhana dan kata sifat** ("lemah", "sempit", "superlebar") diuji terhadap skala yang dimaksud.
@@ -33,6 +34,8 @@ Memastikan setiap rumus benar dan sesuai sumber, setiap penurunan dapat diikuti 
 - [ ] Setiap simbol dijelaskan saat pertama muncul (arti, domain, satuan, rentang indeks) dan diingatkan bila muncul jauh dari definisinya.
 - [ ] Satu simbol satu arti dan satu konsep satu simbol, lintas bab; narasi, tabel, gambar, dan kode memakai nama yang sama.
 - [ ] Rumus panjang dipenggal sebelum relasi/operator di tingkat terluar, terjajar, satu nomor, tanpa `\left`/`\right` terbelah.
+- [ ] Setiap penurunan sudah diturunkan ulang secara mandiri; tabel laporan memuat rumus, cara periksa (simbolik/numerik/rujukan), dan hasilnya. Kecocokan numerik saja tidak disebut bukti.
+- [ ] Contoh hitungan dihitung ulang.
 - [ ] Penurunan lengkap, beralasan, ditutup makna dan pemeriksaan angka.
 - [ ] Parafrase teori setia pada sumber.
 - [ ] Notasi dan pembulatan konsisten.

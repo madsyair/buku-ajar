@@ -42,7 +42,7 @@ Temuan: **<n> MAYOR**, **<m> MINOR**.
 
 **M1. <judul temuan singkat>** (baris <n>[, PDF hlm. <p>]).
 Kutipan: "<teks qmd, persis>".
-Pertanyaan pembaca: "<yang tidak terjawab>" (<klarifikasi | asumsi | alasan | sudut pandang | implikasi | batas | pembuka>); atau salah paham yang ditimbulkan bila isinya salah.
+Pertanyaan pembaca: "<yang tidak terjawab>" (<klarifikasi | asumsi | alasan | sudut pandang | implikasi | batas | pembuka>); bila isinya salah, pertanyaan yang menghadapkan kesalahan itu dengan bukti (selalu berupa pertanyaan).
 Masalah: <mengapa salah/menyesatkan, dengan angka hitung ulang atau bukti; periksa dulu paragraf lain, kotak, gambar, dan bab yang dirujuk>.
 Teks pengganti: "<siap tempel>" (atau kode/tindakan yang dapat langsung dikerjakan; tandai bila menyentuh kalimat bersitasi).
 Sasaran perbaikan (multidisiplin): <ahli `<kode>` (substansi bidang) | pemadu (jembatan, notasi lintas bagian, alur, bahasa)>.

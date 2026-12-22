@@ -52,7 +52,7 @@ Laporan memakai `assets/templat-laporan-ulasan.md`. Setiap temuan memuat:
 4. **tingkat**: MAYOR bila pembaca sasaran tidak dapat melanjutkan atau akan salah paham, MINOR bila hanya tersendat;
 5. **teks pengganti siap tempel**.
 
-Kriteria MAYOR/MINOR dan bukti khas peran (hitung ulang, keluaran kode, kaidah, sumber) tetap berlaku di samping kelima unsur itu. Kesalahan yang ditemukan lewat bukti (rumus salah, kode gagal, angka tidak cocok, kaidah bahasa dilanggar) **selalu dilaporkan**, walaupun tidak lahir dari pertanyaan pembaca; unsur 3 lalu berisi salah paham yang ditimbulkannya. Bila perbaikannya tindakan dan bukan kalimat (mis. memperbaiki kode atau tata letak), unsur 5 berisi kode atau tindakan yang dapat langsung dikerjakan.
+Kriteria MAYOR/MINOR dan bukti khas peran (hitung ulang, keluaran kode, kaidah, sumber) tetap berlaku di samping kelima unsur itu. Kesalahan yang ditemukan lewat bukti (rumus salah, kode gagal, angka tidak cocok, kaidah bahasa dilanggar) **selalu dilaporkan**, walaupun tidak lahir dari pertanyaan pembaca. Unsur 3 **tetap berupa pertanyaan**, yaitu pertanyaan yang menghadapkan kesalahan itu dengan bukti sehingga penulis menemukan sendiri letaknya ("Dari baris 2 ke 3 kovariansnya hilang; syarat apa yang membuatnya nol?"). Bukti dan tingkatnya ditulis terang di samping pertanyaan itu; pertanyaan tidak dipakai untuk mengaburkan kesalahan. Temuan tanpa pertanyaan ditolak G-PISAH-AGEN pada `--tahap akhir`. Bila perbaikannya tindakan dan bukan kalimat (mis. memperbaiki kode atau tata letak), unsur 5 berisi kode atau tindakan yang dapat langsung dikerjakan.
 
 Akhiri laporan dengan daftar **subbab yang sudah diperiksa dan tidak bermasalah**.
 
