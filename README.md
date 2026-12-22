@@ -23,7 +23,7 @@ assets/                      templat brief, rancangan rinci, kerangka bab, bab .
                              instruksi pembaca independen dan instruksi perbaikan;
                              _quarto.yml, preamble.tex, hak-cipta.tex, tikz-preamble.tex, konfig.json,
                              apa.csl, reference-b5.docx
-scripts/                     harness.py (33 gerbang), cek_rumus.py, referensi.py, penggalan.py,
+scripts/                     harness.py (33 gerbang), cek_rumus.py, cek_turunan.py, referensi.py, penggalan.py,
                              uji_harness.sh + uji-buku/, gaya_gambar.py, catatan.lua,
                              bahasa-asing.lua, kemas_sumber.py, siapkan_proyek.py, README.md
 ```
@@ -52,7 +52,7 @@ scripts/                     harness.py (33 gerbang), cek_rumus.py, referensi.py
 | Dasar pedagogi | kajian Sokratik–Feynman | kajian prinsip buku ajar lebih luas (beban kognitif, contoh terselesaikan, pemudaran, pembaca berlapis, Permendikbudristek 22/2022 terverifikasi) dengan daftar periksa 35 butir yang dipetakan ke agen |
 | Pelajaran | — | `pelajaran-proyek.md`: kesalahan berulang dari ulasan nyata (narasi gambar tak cocok, ambang tipis, kotak Ingat menumpuk istilah, label kategori tak sesuai Rd, …) |
 
-Yang **tidak** diambil dari buku-praktikum: `cek_gerbang.py` (gerbang artefak), `init_naskah.py` (diganti `siapkan_proyek.py`), glosarium CSV (diganti `keputusan-istilah.md` per buku). `cek_turunan.py` tetap dirujuk untuk reviewer rumus bila buku-praktikum terpasang.
+Yang **tidak** diambil dari buku-praktikum: `cek_gerbang.py` (gerbang artefak), `init_naskah.py` (diganti `siapkan_proyek.py`), glosarium CSV (diganti `keputusan-istilah.md` per buku). `cek_turunan.py` disalin ke skill ini agar reviewer rumus tidak bergantung pada skill lain; bila diubah, selaraskan kedua salinannya.
 
 ## Memasang
 
@@ -89,6 +89,8 @@ Yang **tidak** diambil dari buku-praktikum: `cek_gerbang.py` (gerbang artefak), 
 - Deskripsi skill (1.012 karakter setelah perubahan 2026-11-07 e) semula dipendekkan menjadi 912 karakter agar lolos validasi (batas 1.024); pemicuannya belum dioptimalkan dengan evaluasi pemicuan skill-creator.
 
 ## Riwayat perubahan
+
+- **2026-12-22 (b)** — Pelengkap pemeriksa rumus dan telaah. (1) **Reviewer rumus (06)** menurunkan ulang secara mandiri sebelum membaca langkah naskah, dan menguji kasus batas; `cek_turunan.py` kini ikut di skill dan disalin ke `harness/`. (2) **Setiap temuan berupa pertanyaan**, juga kesalahan yang terbukti; G-PISAH-AGEN pada `--tahap akhir` menolak laporan yang temuannya tanpa pertanyaan. (3) Penelaah tidak boleh dijalankan sebagai *fork* atau lanjutan agen pembuat.
 
 - **2026-12-22** — Pemeriksa konsep dan pemisahan agen (permintaan penulis). (1) **Peran baru `26` pemeriksa konsep dan definisi**, wajib per bab: setiap konsep dan definisi, juga yang tanpa sitasi, dibandingkan unsur demi unsur dengan literatur yang dibuka, diuji dengan contoh tandingan, dan ditelaah dengan enam jenis pertanyaan; padanan `claude-agents/` (opus). (2) **Reviewer rumus (06)**, yang sudah memeriksa penurunan, kini wajib untuk bab berumus dan menulis tabel penurunan. (3) Gerbang **G-PISAH-AGEN**: ID agen setiap peran dicatat di `naskah/penugasan.json`; penelaah yang sama dengan penyiap, penulis, atau penyunting bab ditolak (WARNING pada draf, GAGAL pada `--tahap akhir`), begitu pula peran wajib atau laporan yang belum ada. Kunci `peran_wajib` dan `peran_wajib_rumus`; fikstur `babperan.qmd`. (4) `uji_agen.py`: setiap peran "hanya membaca" harus memakai `telaah-pertanyaan.md` dan tidak punya alat Edit. **Proyek lama**: sesudah harness diperbarui, `--tahap akhir` GAGAL sampai `penugasan.json` diisi; agen `--pasang-agen` perlu dipasang ulang.
 - **2026-12-21** — Telaah dengan pertanyaan sebagai standar semua peninjau (permintaan penulis). (1) Rujukan bersama baru `references/telaah-pertanyaan.md`: satu kalimat inti per subbab, enam jenis pertanyaan, hanya pertanyaan yang tidak terjawab dan dibutuhkan pembaca yang dilaporkan, uji cara menjelaskan, uji pembuka, dan format temuan (baris, kutipan, pertanyaan pembaca, MAYOR/MINOR, teks pengganti siap tempel). (2) Peran 03 (mode kajian literatur), 05–12, 15–22, 24, dan 25 mendapat bagian "Telaah dengan pertanyaan" dengan pertanyaan khas bidangnya; padanannya di `claude-agents/` menunjuk ke rujukan itu, dan `uji_agen.py` memeriksanya. Tugas dan bukti yang sudah ada tidak berubah. Proyek yang memakai `--pasang-agen` perlu memasang ulang agennya. (3) **Pembuka subbab tidak harus kalimat tanya** (keputusan penulis 2026-12-16): `SKILL.md`, peran 02, 04, 04a, 04b, 05, 10, templat, dan rujukan diselaraskan. (4) **G-PERTANYAAN berbalik arah**, tetap WARNING: dulu menandai subbab tanpa kalimat tanya di paragraf pertama, kini menandai pembuka tanya di dua subbab berurutan atau di lebih dari sepertiga subbab isi (`pembuka_tanya_maks` di `konfig.json`); fikstur `babpertanyaan.qmd` disesuaikan.

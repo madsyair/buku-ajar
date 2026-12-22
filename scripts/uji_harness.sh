@@ -296,6 +296,26 @@ for kasus in "babperan GAGAL" "babbaik LULUS"; do
     echo "benar: $1 $2 di G-PISAH-AGEN (--tahap akhir)"
   else echo "SALAH: $1 seharusnya $2 di G-PISAH-AGEN (--tahap akhir)"; status=1; fi
 done
+# Setiap temuan laporan telaah memuat pertanyaan; daftar bernomor di luar MINOR tidak dihitung.
+temuan=$(python3 -c "import sys; sys.path.insert(0, 'harness'); import harness
+print(harness.temuan_tanpa_pertanyaan('''## Langkah
+1. bukan temuan
+## MAYOR
+**M1. Syarat hilang** (baris 4).
+Pertanyaan pembaca: syarat apa yang membuat kovariansnya nol?
+**M2. Definisi salah** (baris 9).
+## MINOR
+1. **Baris 3.** Mengapa n - 1?
+2. **Baris 5.** Kurang tepat.
+'''))")
+if [ "$temuan" = "['baris 6', 'baris 9']" ]; then echo "benar: temuan tanpa pertanyaan ditandai"
+else echo "SALAH: temuan tanpa pertanyaan seharusnya baris 6 dan 9 (dapat: $temuan)"; status=1; fi
+printf '**M1. Definisi salah** (baris 9).\n' > harness/uji-buku/naskah/ulasan/sementara.md
+sed -i.asli '/"babbaik"/,$ s#"b6", "laporan": "naskah/ulasan/fikstur.md"#"b6", "laporan": "naskah/ulasan/sementara.md"#' harness/uji-buku/naskah/penugasan.json
+if python3 harness/harness.py --buku harness/uji-buku --bab babbaik --tahap akhir 2>&1 | grep -q "\[GAGAL\] G-PISAH-AGEN"; then
+  echo "benar: laporan bertemuan tanpa pertanyaan GAGAL di G-PISAH-AGEN (--tahap akhir)"
+else echo "SALAH: laporan bertemuan tanpa pertanyaan seharusnya GAGAL di G-PISAH-AGEN"; status=1; fi
+mv harness/uji-buku/naskah/penugasan.json.asli harness/uji-buku/naskah/penugasan.json; rm -f harness/uji-buku/naskah/ulasan/sementara.md
 # Jenis agen Claude Code (claude-agents/ di skill; .claude/agents/ di proyek bila --pasang-agen):
 # frontmatter sah, model ∈ {opus, sonnet, haiku, fable}, setiap peran di agents/ punya pasangan.
 python3 harness/uji_agen.py || status=1

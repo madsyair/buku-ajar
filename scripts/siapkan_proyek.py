@@ -107,7 +107,7 @@ def main():
     print(f"Proyek {P}, buku {a.buku}")
 
     # harness
-    for f in ["harness.py", "referensi.py", "penggalan.py", "cek_rumus.py", "kemas_sumber.py", "selaras_angka.py",
+    for f in ["harness.py", "referensi.py", "penggalan.py", "cek_rumus.py", "cek_turunan.py", "kemas_sumber.py", "selaras_angka.py",
               "uji_harness.sh", "uji_agen.py"]:
         salin(SKRIP / f, P / "harness" / f, t)
     salin(SKRIP / "uji-buku", P / "harness" / "uji-buku", t)

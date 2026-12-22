@@ -1899,6 +1899,21 @@ PERAN_PENELAAH = {"05", "06", "08", "09", "10", "11", "12", "16", "17", "18", "1
 PERAN_PEMBUAT = {"01", "02", "04", "04a", "04b", "13", "14", "23"}
 
 
+def temuan_tanpa_pertanyaan(teks):
+    """Temuan '**M1. …**' atau butir bernomor di '## MINOR' yang tidak memuat tanda tanya."""
+    teks = re.sub(r"<!--.*?-->", lambda m: "\n" * m.group(0).count("\n"), teks, flags=re.S)
+    blok, kini, minor = [], None, False
+    for no, l in enumerate(teks.splitlines(), 1):
+        if l.startswith("#"):
+            kini, minor = None, bool(re.match(r"#+\s+MINOR\b", l, re.I))
+        elif re.match(r"\*\*[A-Z]{1,3}-?\d+\.", l) or (minor and re.match(r"\d+\.\s", l)):
+            kini = [no, l]
+            blok.append(kini)
+        elif kini is not None:
+            kini[1] += "\n" + l
+    return [f"baris {no}" for no, isi in blok if "?" not in isi]
+
+
 def masalah_pisah_agen(buku, bab, teks, lengkap=False):
     """Penelaah bab harus agen lain dari yang menyiapkan, menulis, atau memperbaikinya.
 
@@ -1946,6 +1961,10 @@ def masalah_pisah_agen(buku, bab, teks, lengkap=False):
         laporan = str(e.get("laporan") or "")
         if not laporan or not (Path(buku) / laporan).is_file():
             masalah.append(f"{bab}: laporan peran {e.get('peran')} tidak ditemukan ({laporan or 'kolom laporan kosong'})")
+            continue
+        kosong = temuan_tanpa_pertanyaan((Path(buku) / laporan).read_text(encoding="utf-8"))
+        if kosong:
+            masalah.append(f"{laporan}: temuan tanpa pertanyaan di {', '.join(kosong)} (references/telaah-pertanyaan.md)")
     return masalah
 
 

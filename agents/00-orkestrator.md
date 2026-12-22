@@ -45,6 +45,7 @@ Permintaan penulis; `KEPUTUSAN-RANCANGAN.md`; `naskah/STATUS.md` setiap buku; la
 
 - Setiap agen sebagai subagen dengan prompt: isi berkas agen, jalur masukan, jalur keluaran, gerbang yang harus lulus, batas laporan (mis. ≤ 250 kata), dan larangan (berkas yang tidak boleh diubah, "JANGAN `--render`").
 - Penulis ahli bidang (04a) diberi satu baris profil disiplin dan hanya subbab yang ditugaskan; reviewer ahli bidang (16–20, dan 05–08 sebagai ahli) diberi peta pemaduan agar tahu subbab yang ditinjau. Reviewer domain (19) diberi isian profil domain dari brief.
+- Penelaah **tidak pernah** dijalankan sebagai *fork* atau lanjutan agen pembuat, karena keduanya mewarisi konteks pembuat. ID-nya memang berbeda, tetapi telaahnya tidak independen. Prompt penelaah tidak memuat alasan penulis atau dugaan jawabannya.
 - **Pembuat dan penelaah selalu agen berbeda** (keputusan penulis 2026-12-22, G-PISAH-AGEN). Setiap kali agen dijalankan, catat ID yang diberikan alat subagen ke `naskah/penugasan.json`:
 
   ```json
