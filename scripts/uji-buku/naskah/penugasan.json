@@ -1,0 +1,19 @@
+{
+ "_buku": [{"peran": "03", "tugas": "siapkan", "agen": "a0"}],
+ "babperan": [
+  {"peran": "04", "tugas": "tulis", "agen": "a1"},
+  {"peran": "05", "tugas": "telaah", "agen": "a1", "laporan": "naskah/ulasan/fikstur.md"},
+  {"peran": "06", "tugas": "perbaiki", "agen": "a2"},
+  {"peran": "10", "tugas": "telaah", "agen": "", "laporan": "naskah/ulasan/fikstur.md"},
+  {"peran": "26", "tugas": "telaah", "agen": "a0", "laporan": "naskah/ulasan/tidak-ada.md"}
+ ],
+ "babbaik": [
+  {"peran": "04", "tugas": "tulis", "agen": "b1"},
+  {"peran": "05", "tugas": "telaah", "agen": "b2", "laporan": "naskah/ulasan/fikstur.md"},
+  {"peran": "06", "tugas": "telaah", "agen": "b3", "laporan": "naskah/ulasan/fikstur.md"},
+  {"peran": "10", "tugas": "telaah", "agen": "b4", "laporan": "naskah/ulasan/fikstur.md"},
+  {"peran": "21", "tugas": "telaah", "agen": "b5", "laporan": "naskah/ulasan/fikstur.md"},
+  {"peran": "26", "tugas": "telaah", "agen": "b6", "laporan": "naskah/ulasan/fikstur.md"},
+  {"peran": "04", "tugas": "perbaiki", "agen": "b7"}
+ ]
+}

@@ -268,6 +268,34 @@ else echo "SALAH: babseri seharusnya GAGAL di G-RUJUKAN-SERI"; status=1; fi
 keluaran=$(SERI_KONFIG=harness/uji-buku/seri/seri.json python3 harness/harness.py --buku harness/uji-buku --bab babbaik 2>&1)
 if echo "$keluaran" | grep -q "\[LULUS\] G-RUJUKAN-SERI"; then echo "benar: babbaik LULUS G-RUJUKAN-SERI"
 else echo "SALAH: babbaik seharusnya LULUS G-RUJUKAN-SERI"; status=1; fi
+# G-PISAH-AGEN: naskah/penugasan.json. babperan: agen a1 menulis sekaligus menelaah (05), peran
+# 06 bertugas memperbaiki, entri tanpa agen, agen a0 menyiapkan sumber (_buku) sekaligus menelaah
+# (26); --tahap akhir juga menuntut peran 06, 10, 21 dan berkas laporan. babbaik lengkap dan terpisah.
+temuan=$(python3 -c "import sys, pathlib; sys.path.insert(0, 'harness'); import harness
+b = pathlib.Path('harness/uji-buku'); t = lambda n: (b / (n + '.qmd')).read_text(encoding='utf-8')
+print(len(harness.masalah_pisah_agen(b, 'babperan', t('babperan'))), len(harness.masalah_pisah_agen(b, 'babbaik', t('babbaik'), True)))
+print(*harness.masalah_pisah_agen(b, 'babperan', t('babperan'), True), sep='\n')" 2>&1)
+if [ "$(echo "$temuan" | head -1)" = "4 0" ] \
+   && echo "$temuan" | grep -qF "agen a1 membuat (04 tulis) sekaligus menelaah (05 telaah)" \
+   && echo "$temuan" | grep -qF "agen a0 membuat (03 siapkan) sekaligus menelaah (26 telaah)" \
+   && echo "$temuan" | grep -qF "peran 06 tidak boleh bertugas 'perbaiki'" \
+   && echo "$temuan" | grep -qF "entri tidak lengkap (peran 10" \
+   && echo "$temuan" | grep -qF "telaah peran 21 belum tercatat" \
+   && echo "$temuan" | grep -qF "telaah peran 06 belum tercatat" \
+   && echo "$temuan" | grep -qF "laporan peran 26 tidak ditemukan"; then
+  echo "benar: G-PISAH-AGEN menandai swatelaah, peran wajib, dan laporan yang hilang"
+else echo "SALAH: G-PISAH-AGEN pada babperan/babbaik (dapat: $temuan)"; status=1; fi
+keluaran=$(python3 harness/harness.py --buku harness/uji-buku --bab babperan 2>&1)
+if echo "$keluaran" | grep -q "^Status:" && echo "$keluaran" | grep -q "\[PERINGATAN\] G-PISAH-AGEN" \
+   && ! echo "$keluaran" | grep -q "\[GAGAL\] G-PISAH-AGEN"; then
+  echo "benar: babperan memberi PERINGATAN G-PISAH-AGEN pada tahap draf"
+else echo "SALAH: babperan seharusnya hanya PERINGATAN G-PISAH-AGEN pada tahap draf"; status=1; fi
+for kasus in "babperan GAGAL" "babbaik LULUS"; do
+  set -- $kasus
+  if python3 harness/harness.py --buku harness/uji-buku --bab $1 --tahap akhir 2>&1 | grep -q "\[$2\] G-PISAH-AGEN"; then
+    echo "benar: $1 $2 di G-PISAH-AGEN (--tahap akhir)"
+  else echo "SALAH: $1 seharusnya $2 di G-PISAH-AGEN (--tahap akhir)"; status=1; fi
+done
 # Jenis agen Claude Code (claude-agents/ di skill; .claude/agents/ di proyek bila --pasang-agen):
 # frontmatter sah, model ∈ {opus, sonnet, haiku, fable}, setiap peran di agents/ punya pasangan.
 python3 harness/uji_agen.py || status=1

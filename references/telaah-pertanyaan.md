@@ -1,6 +1,6 @@
 # Telaah dengan pertanyaan (metode bersama semua peninjau)
 
-Berkas ini mengikat setiap peran yang menelaah naskah (03 mode kajian literatur, 05–12, 15–22, 24, 25, dan pemeriksa kunci). Label internalnya gaya "Sokratik" (bertanya) dan "Feynman" (menjelaskan ulang). **Kedua nama itu, juga "Sokrates", tidak ditulis di naskah, di usulan teks pengganti, atau di laporan** (G-LARANGAN). Metode ini menambah cara membaca; tugas, bukti, daftar periksa, dan gerbang setiap peran tetap berlaku.
+Berkas ini mengikat setiap peran yang menelaah naskah (03 mode kajian literatur, 05–12, 15–22, 24–26, dan pemeriksa kunci). Label internalnya gaya "Sokratik" (bertanya) dan "Feynman" (menjelaskan ulang). **Kedua nama itu, juga "Sokrates", tidak ditulis di naskah, di usulan teks pengganti, atau di laporan** (G-LARANGAN). Metode ini menambah cara membaca; tugas, bukti, daftar periksa, dan gerbang setiap peran tetap berlaku.
 
 Peninjau membaca sebagai mahasiswa sasaran buku, lalu menguji penjelasan dengan pertanyaan. Pertanyaan adalah alat berpikir peninjau, bukan bentuk yang wajib tampak di naskah.
 
